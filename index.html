@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMOPAL — SAVE DATA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+:root{
+  --bg:#0b0a0d; --panel:#15111a; --panel2:#2a1b29; --line:#f2eef0; --dim:#857a83;
+  --a:#b9649f;   /* 신드롬 — 플럼 */
+  --b:#e8394f;   /* 오팔 — 레드 */
+  --gold:#f2eef0; --red:#e8394f; --green:#f2eef0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--line);font-family:'Galmuri11','Galmuri9',monospace;font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:none;image-rendering:pixelated;display:flex;justify-content:center;overflow-x:hidden}
+/* 스캔라인 + 비네팅 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.18) 2px 3px),
+  radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
+.screen{width:100%;max-width:440px;min-height:100svh;padding:28px 18px;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* 픽셀 박스 */
+.box{background:var(--panel);position:relative;padding:14px 16px;
+  box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line),
+  0 0 0 3px var(--panel),6px 6px 0 3px rgba(0,0,0,.35)}
+.box+.box{margin-top:20px}
+.tag{display:inline-block;background:var(--line);color:var(--bg);padding:0 6px;font-size:11px;margin-bottom:8px}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dim{color:var(--dim)}
+.cA{color:var(--a)} .cB{color:var(--b)} .cG{color:var(--gold)}
+
+/* ===== 타이틀 ===== */
+#title{justify-content:center;align-items:center;text-align:center;gap:6px;cursor:pointer}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.stars i{position:absolute;width:2px;height:2px;background:#fff;animation:tw 2s steps(2) infinite}
+@keyframes tw{50%{opacity:.2}}
+.logo-s{font-size:12px;color:var(--dim);letter-spacing:.3em}
+.logo{font-family:'Galmuri14','Galmuri11',monospace;font-size:52px;line-height:1.15;margin:10px 0 2px;
+  text-shadow:3px 3px 0 var(--b),-3px -3px 0 var(--a)}
+.logo-x{font-size:13px;letter-spacing:.2em}
+.press{margin-top:40px;font-size:14px;color:var(--gold)}
+/* 픽셀 바다 + 해무 */
+.sea{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(#1a1220 0 4px,#120d16 4px 8px,#0e0a12 8px);border-top:3px solid #2a1b29}
+.sea::before{content:"";position:absolute;inset:10px 0 0;opacity:.55;
+  background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(242,238,240,.18) 18px 30px,transparent 30px 56px) 0 0/112px 3px repeat-x,
+  repeating-linear-gradient(90deg,transparent 0 40px,rgba(185,100,159,.25) 40px 52px,transparent 52px 90px) 20px 26px/180px 3px repeat-x,
+  repeating-linear-gradient(90deg,transparent 0 10px,rgba(242,238,240,.1) 10px 16px,transparent 16px 44px) 0 60px/88px 3px repeat-x;
+  animation:wave 4s steps(8) infinite}
+@keyframes wave{to{background-position:112px 0,200px 26px,88px 60px}}
+.moon{position:fixed;top:12vh;right:14vw;width:36px;height:36px;z-index:-1;background:#f2eef0;
+  box-shadow:0 0 0 4px rgba(242,238,240,.08),0 0 0 10px rgba(242,238,240,.04);
+  clip-path:polygon(25% 0,75% 0,75% 8%,92% 8%,92% 25%,100% 25%,100% 75%,92% 75%,92% 92%,75% 92%,75% 100%,25% 100%,25% 92%,8% 92%,8% 75%,0 75%,0 25%,8% 25%,8% 8%,25% 8%)}
+.fogpx{position:fixed;left:-30%;width:160%;height:14px;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(242,238,240,.07) 0 60px,transparent 60px 72px,rgba(242,238,240,.12) 72px 150px,transparent 150px 190px)}
+.fogpx.f1{bottom:31vh;animation:fogmv 40s steps(40) infinite}
+.fogpx.f2{bottom:27vh;height:10px;opacity:.7;animation:fogmv 28s steps(28) infinite reverse}
+.fogpx.f3{bottom:36vh;height:8px;opacity:.5;animation:fogmv 55s steps(55) infinite}
+@keyframes fogmv{to{transform:translateX(18%)}}
+.duo{display:flex;gap:6px;justify-content:center;margin-top:26px}
+.duo .sprite{width:40px;height:40px;background:none;padding:0;animation:bobpx 1.2s steps(2) infinite}
+.duo .sprite:last-child{animation-delay:.6s}
+@keyframes bobpx{50%{transform:translateY(-3px)}}
+.quote{font-size:10px;color:var(--dim);margin-top:20px;line-height:1.7}
+.copy{position:fixed;bottom:22px;left:0;right:0;font-size:10px;color:var(--dim);text-align:center}
+
+/* ===== 메뉴 커서 ===== */
+.menu{list-style:none}
+.menu li{padding:6px 0 6px 22px;position:relative;cursor:pointer}
+.menu li.sel::before{content:"▶";position:absolute;left:0;color:var(--gold);animation:nudge .6s steps(2) infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+.menu li.no{color:var(--dim)}
+
+/* ===== 세이브 슬롯 ===== */
+.slot{cursor:pointer}
+.slot.sel{background:var(--panel2)}
+.slot .top{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.slot .main{font-size:17px;margin:4px 0}
+.slot .meta{display:grid;grid-template-columns:1fr 1fr;font-size:12px;gap:2px 10px}
+.slot.empty .main{color:var(--dim)}
+.portrait{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.portrait i{width:14px;height:14px;display:block}
+.ask{margin-top:24px}
+
+/* ===== 대화창 ===== */
+.dlg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:calc(100% - 36px);max-width:404px;z-index:20;display:none}
+.dlg.on{display:block}
+.dlg .who{position:absolute;top:-14px;left:12px;background:var(--gold);color:var(--bg);padding:0 8px;font-size:12px}
+.dlg .txt{min-height:66px;white-space:pre-line;padding-top:4px}
+.dlg .nx{position:absolute;right:12px;bottom:6px;color:var(--gold);animation:blink .8s steps(1) infinite}
+
+/* ===== 메인 메뉴 탭 ===== */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.tabs button{font:inherit;font-size:12px;background:var(--panel);color:var(--dim);border:none;padding:9px 0;cursor:pointer;
+  box-shadow:0 0 0 2px var(--dim)}
+.tabs button.act{background:var(--line);color:var(--bg);box-shadow:0 0 0 2px var(--line)}
+.pane{display:none}.pane.on{display:block;animation:pop .25s steps(3)}
+@keyframes pop{from{transform:scale(.96);opacity:.3}}
+.hud{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:14px}
+
+/* 스테이터스 */
+.char{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start}
+.sprite{width:62px;height:62px;display:grid;grid-template-columns:repeat(8,1fr);background:var(--panel2);padding:3px}
+.sprite i{display:block}
+.nm{font-size:16px}
+.cls{font-size:11px;color:var(--dim)}
+.bar{display:grid;grid-template-columns:28px 1fr 48px;align-items:center;gap:6px;font-size:11px;margin-top:4px}
+.bar .t{height:8px;background:#0c0a1f;box-shadow:0 0 0 2px #0c0a1f}
+.bar .t b{display:block;height:100%;width:0;transition:width 1.2s steps(12)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:10px;font-size:12px}
+.stats span{display:flex;justify-content:space-between}
+
+/* 업적 */
+.ach{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:2px dashed var(--panel2)}
+.ach:last-child{border:none}
+.ach .ic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--panel2);font-size:18px}
+.ach .n{font-size:13px}
+.ach .d{font-size:11px;color:var(--dim)}
+.ach.lock{opacity:.5}
+.ach.lock .ic{filter:grayscale(1)}
+.ach-count{text-align:right;font-size:11px;color:var(--gold);margin-bottom:4px}
+
+/* 호감도 */
+.love{text-align:center}
+.hearts{font-size:26px;letter-spacing:4px;margin:6px 0 14px}
+.lv-bar{height:22px;background:#0c0a1f;box-shadow:0 0 0 3px var(--line);position:relative;margin:10px 6px 8px}
+.lv-bar b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--a) 0 10px,var(--b) 10px 20px);transition:width 2s steps(20)}
+.lv-bar .wall{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--line);left:99.6%}
+.lv-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin:0 4px}
+.sys{margin-top:16px;font-size:12px;color:var(--red);min-height:40px}
+.glitch{animation:gl .3s steps(2) 3}
+@keyframes gl{50%{transform:translate(3px,-2px);color:var(--a)}}
+
+/* 가방 */
+.item{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:9px 6px;cursor:pointer}
+.item.sel{background:var(--panel2)}
+.item .ic{font-size:18px;text-align:center}
+.item .q{color:var(--dim);font-size:12px}
+.desc{margin-top:14px;font-size:12px;min-height:44px;color:var(--dim)}
+.pwrow{display:none;gap:8px;margin-top:12px}
+.pwrow.on{display:flex}
+.pwrow input{flex:1;font:inherit;background:#0c0a1f;color:var(--line);border:none;box-shadow:0 0 0 2px var(--line);padding:8px 10px;outline:none}
+.pwrow button,.btn{font:inherit;background:var(--gold);color:var(--bg);border:none;padding:8px 14px;cursor:pointer}
+.shake{animation:sh .3s steps(3)}
+@keyframes sh{33%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+
+.saveBtn{margin-top:26px;text-align:center}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+.flash.go{animation:fl .5s steps(3)}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div><div class="fogpx f3"></div><div class="fogpx f1"></div><div class="fogpx f2"></div><div class="sea"></div>
+<div class="flash" id="flash"></div>
+
+<!-- 1. 타이틀 -->
+<section class="screen on" id="title">
+  <div class="logo-s" id="tSub"></div>
+  <div class="logo" id="tLogo"></div>
+  <div class="logo-x" id="tCast"></div>
+  <div class="duo" id="duo"></div>
+  <div class="quote" id="tQuote"></div>
+  <div class="press blink">PRESS START</div>
+  <div class="copy" id="tCopy"></div>
+</section>
+
+<!-- 2. 세이브 슬롯 -->
+<section class="screen" id="load">
+  <div class="tag">LOAD GAME</div>
+  <div class="box slot sel" id="slot1"></div>
+  <div class="box slot empty" id="slot2"></div>
+  <div class="box slot empty" id="slot3"><div class="top"><span>SLOT ∞</span><span>----.--.--</span></div><div class="main">— 빈 슬롯 —</div><div class="meta"><span style="color:var(--a)">만년 + 1일 후에 저장 가능</span></div></div>
+  <div class="box ask">
+    <div>이어하시겠습니까?</div>
+    <ul class="menu" id="yn">
+      <li class="sel" data-v="y">예</li>
+      <li data-v="n">아니오</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. 메인 메뉴 -->
+<section class="screen" id="main">
+  <div class="hud"><span id="hudL"></span><span id="hudR"></span></div>
+  <div class="tabs" id="tabs">
+    <button class="act" data-p="pStat">STATUS</button>
+    <button data-p="pAch">RECORD</button>
+    <button data-p="pLove">SYNC</button>
+    <button data-p="pBag">ITEM</button>
+  </div>
+
+  <div class="pane on" id="pStat"></div>
+
+  <div class="pane" id="pAch"><div class="ach-count" id="achCount"></div><div class="box" id="achList"></div></div>
+
+  <div class="pane" id="pLove">
+    <div class="box love">
+      <div class="tag">SYNC RATE</div>
+      <div class="hearts" id="hearts"></div>
+      <div id="loveNames"></div>
+      <div class="lv-bar"><b id="loveFill"></b><div class="wall"></div></div>
+      <div class="lv-labels"><span>0%</span><span>공범</span><span>연인 미만</span><span>??</span></div>
+      <div class="cG" id="syncPct" style="font-size:22px;margin-top:6px">0.0%</div>
+      <div class="sys" id="loveSys"></div>
+    </div>
+  </div>
+
+  <div class="pane" id="pBag">
+    <div class="box">
+      <div class="tag">ITEMS</div>
+      <div id="items"></div>
+      <div class="desc" id="itemDesc"></div>
+      <div class="pwrow" id="pwrow"><input id="pw" placeholder="암호 입력" autocomplete="off"><button id="pwBtn">사용</button></div>
+    </div>
+  </div>
+
+  <div class="saveBtn"><button class="btn" id="saveBtn">♥ SAVE</button></div>
+</section>
+
+<!-- 대화창 -->
+<div class="dlg box" id="dlg"><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="nx">▼</div></div>
+
+<script>
+/* =========================================================
+   ✏️ 여기만 고치면 돼요
+   ========================================================= */
+const CONFIG = {
+  startDate: "2026-05-09",
+
+  titleSub: "SAVE DATA · 해무",
+  quote: "네 사랑의 유통기한이 만년이라면\n나는 만년하고도 하루 더",
+  title: "롬팔",
+  copyright: "© SYNDROME × OPAL",
+
+  A: { name: "성유진", code: "신드롬", cls: "SENTINEL · 센티넬",
+       stats: { 파장안정: 92, 폭주위험: 18, 집착: 99, 다정: "???" },
+       // 8x8 도트 (0 빈칸 / 1 머리 / 2 피부 / 3 포인트색)
+       sprite: "00111100 01111110 11122111 11222211 01222210 00222200 03333330 33333333" },
+  B: { name: "이준희", code: "오팔", cls: "GUIDE · S급 물 정화형",
+       stats: { 정화출력: 96, 체력: 31, 맹랑함: 88, 자존심: 99 },
+       sprite: "00111100 01111110 01222211 11222211 01222210 00222200 03333330 33333333" },
+
+  route: "해무 루트",
+
+  achievements: [
+    { date: "2026-05-09", icon: "🤝", name: "첫 공모",       desc: "처음으로 같은 편이 되었다" },
+    { date: "2026-06-17", icon: "🛡", name: "감싸주기",       desc: "서로의 비밀을 지켜주었다" },
+    { date: "2026-08-15", icon: "💯", name: "100일 생존",     desc: "100일 동안 배신하지 않았다" },
+    { date: "2026-11-24", icon: "👑", name: "200일 공범",     desc: "200일째, 아직도 같은 편" },
+    { date: null,         icon: "🔒", name: "???",            desc: "만년하고도 하루" },
+    { date: null,         icon: "🔒", name: "???",            desc: "1주년에 해금됩니다" },
+    { date: null,         icon: "🔒", name: "???",            desc: "조건: 연인 미만 돌파" },
+  ],
+
+  affection: 99.9,        // 동조율 — 여기서 멈춤
+  loveSystem: "동조율이 한계에 도달했습니다.\n'연인 미만' 벽을 넘을 수 없습니다. 아직은.",
+
+  items: [
+    { icon: "✉", name: "봉인된 편지", qty: 1, desc: "200일째 되는 날 도착한 편지. 암호가 걸려 있다.", locked: true },
+    { icon: "📜", name: "공범 서약서", qty: 1, desc: "\"서로를 배신하지 않는다.\" 두 사람의 서명이 있다." },
+    { icon: "🌫", name: "샤넬 No.5", qty: 1, desc: "오팔의 향. 해무 속에서도 찾아낼 수 있다." },
+    { icon: "🍰", name: "200일 케이크", qty: 1, desc: "먹으면 HP가 전부 회복된다. 반은 남겨둘 것." },
+    { icon: "🗝", name: "1주년 열쇠", qty: 0, desc: "아직 손에 넣지 못했다." },
+  ],
+
+  hint: "HINT ▸ 우리가 처음 같이 저지른 일",
+  answer: "공범",
+  letterFrom: "성유진",
+  letter: [
+    "200일 축하해.",
+    "솔직히 이렇게 오래 같은 편일 줄은 몰랐어.",
+    "여기에 하고 싶은 말을 한 줄씩 넣으면\n대화창으로 한 장씩 나와요.",
+    "다음 세이브도 같이 하자.",
+  ],
+
+  saveLine: "저장했습니다. 다음 세이브는 1주년에.",
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const start = new Date(CONFIG.startDate + "T00:00:00");
+const now = new Date(); const today = new Date(now); today.setHours(0,0,0,0);
+const dToday = Math.floor((today - start) / DAY) + 1;
+const dnum = d => Math.floor((new Date(d + "T00:00:00") - start) / DAY) + 1;
+const fmt = d => { const x = new Date(d); return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,"0")}.${String(x.getDate()).padStart(2,"0")}`; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const playH = Math.floor((now - start) / 3600000), playM = Math.floor((now - start) / 60000) % 60;
+
+/* ---------- 8bit 효과음 ---------- */
+let ac;
+function beep(f = 660, d = .06, type = "triangle", v = .07){
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f; g.gain.value = v;
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+  }catch(e){}
+}
+const jingle = () => [392,494,587,784].forEach((f,i) => setTimeout(() => beep(f,.09), i*90));
+
+/* ---------- 별 ---------- */
+$("stars").innerHTML = Array.from({length:40}, () =>
+  `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s"></i>`).join("");
+
+/* ---------- 화면 전환 ---------- */
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+/* ---------- 1. 타이틀 ---------- */
+$("tSub").textContent = CONFIG.titleSub;
+$("tLogo").textContent = CONFIG.title;
+$("tCast").innerHTML = `<span class="cA">${esc(CONFIG.A.code)}</span> × <span class="cB">${esc(CONFIG.B.code)}</span>`;
+$("tCopy").textContent = CONFIG.copyright;
+$("tQuote").innerHTML = esc(CONFIG.quote).replace(/\n/g,"<br>");
+$("duo").innerHTML = `<div class="sprite">${sprite(CONFIG.A.sprite,"var(--a)")}</div><div class="sprite">${sprite(CONFIG.B.sprite,"var(--b)")}</div>`;
+$("title").onclick = () => { jingle(); show("load"); };
+
+/* ---------- 2. 슬롯 ---------- */
+const yearOpen = new Date(start.getTime() + 364 * DAY);
+$("slot1").innerHTML = `
+  <div class="top"><span>SLOT 1</span><span>${fmt(today)}</span></div>
+  <div class="main"><span class="portrait"><i style="background:var(--a)"></i><i style="background:var(--b)"></i></span>D+${dToday} · ${esc(CONFIG.route)}</div>
+  <div class="meta"><span>PLAY ${playH.toLocaleString()}:${String(playM).padStart(2,"0")}</span><span>LV ${dToday}</span>
+  <span>${esc(CONFIG.A.name)}</span><span>${esc(CONFIG.B.name)}</span></div>`;
+$("slot2").innerHTML = `
+  <div class="top"><span>SLOT 2</span><span>----.--.--</span></div>
+  <div class="main">— 빈 슬롯 —</div>
+  <div class="meta"><span>${fmt(yearOpen)}에 저장 가능</span></div>`;
+
+let ynSel = 0, noTries = 0;
+const noLines = ["'아니오'는 선택할 수 없습니다.", "돌아갈 곳은 여기뿐인데요.", "정말요? 공범인데?", "…예를 눌러주세요."];
+function ynRender(){ document.querySelectorAll("#yn li").forEach((li,i) => li.classList.toggle("sel", i === ynSel)); }
+function ynPick(i){
+  ynSel = i; ynRender();
+  if (i === 0){ jingle(); flash(); setTimeout(() => { show("main"); bootMain(); }, 250); }
+  else{
+    beep(180,.15,"sawtooth");
+    say("SYSTEM", noLines[Math.min(noTries++, noLines.length-1)], () => { ynSel = 0; ynRender(); });
+  }
+}
+document.querySelectorAll("#yn li").forEach((li,i) => li.onclick = () => ynPick(i));
+$("slot2").onclick = () => { beep(180,.15,"sawtooth"); say("SYSTEM", "아직 저장할 수 없는 슬롯입니다."); };
+$("slot3").onclick = () => { beep(180,.15,"sawtooth"); say("SYSTEM", "만년하고도 하루 뒤에 다시 오세요."); };
+$("slot1").onclick = () => { beep(); ynPick(0); };
+
+/* ---------- 대화창 (타자기) ---------- */
+let queue = [], typing = null, full = "", onDone = null;
+function say(who, lines, done){
+  queue = Array.isArray(lines) ? [...lines] : [lines]; onDone = done || null;
+  $("dWho").textContent = who; $("dlg").classList.add("on"); next();
+}
+function next(){
+  if (typing){ clearInterval(typing); typing = null; $("dTxt").textContent = full; return; }
+  if (!queue.length){ $("dlg").classList.remove("on"); onDone && onDone(); return; }
+  full = queue.shift(); let i = 0; $("dTxt").textContent = "";
+  typing = setInterval(() => {
+    $("dTxt").textContent = full.slice(0, ++i);
+    if (i % 2) beep(880,.02,"triangle",.04);
+    if (i >= full.length){ clearInterval(typing); typing = null; }
+  }, 45);
+}
+$("dlg").onclick = next;
+
+function flash(){ const f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+
+/* ---------- 3. 메인 ---------- */
+let booted = false;
+function bootMain(){
+  if (booted) return; booted = true;
+  $("hudL").textContent = `D+${dToday} · ${CONFIG.route}`;
+  $("hudR").textContent = fmt(today);
+  renderStat(); renderAch(); renderBag();
+  setTimeout(() => say("SYSTEM", [`세이브 데이터를 불러왔습니다.`, `공범 ${dToday}일째. 모험을 계속합니다.`]), 400);
+}
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  beep(520);
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("act", x === b));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === b.dataset.p));
+  if (b.dataset.p === "pLove") renderLove();
+  if (b.dataset.p === "pStat") fillBars();
+});
+
+/* 상태 */
+function sprite(str, col){
+  const pal = { "0":"transparent", "1":"#2b2440", "2":"#ffd9c2", "3":col };
+  return str.replace(/\s/g,"").split("").map(c => `<i style="background:${pal[c]}"></i>`).join("");
+}
+function charCard(c, col){
+  return `<div class="box"><div class="char">
+    <div class="sprite">${sprite(c.sprite, col)}</div>
+    <div>
+      <div class="nm" style="color:${col}">${esc(c.name)} <span class="dim">LV.${dToday}</span></div>
+      <div class="cls">${esc(c.code)} · ${esc(c.cls)}</div>
+      <div class="bar"><span>HP</span><span class="t"><b data-w="100" style="background:var(--green)"></b></span><span>MAX</span></div>
+      <div class="bar"><span>MP</span><span class="t"><b data-w="${60 + Math.random()*30|0}" style="background:${col}"></b></span><span>OK</span></div>
+    </div></div>
+    <div class="stats">${Object.entries(c.stats).map(([k,v]) => `<span>${esc(k)}<b>${esc(v)}</b></span>`).join("")}</div>
+  </div>`;
+}
+function renderStat(){ $("pStat").innerHTML = charCard(CONFIG.A, "var(--a)") + charCard(CONFIG.B, "var(--b)"); fillBars(); }
+function fillBars(){
+  document.querySelectorAll("#pStat .t b").forEach(b => { b.style.width = 0; setTimeout(() => b.style.width = b.dataset.w + "%", 50); });
+}
+
+/* 업적 */
+function renderAch(){
+  const list = CONFIG.achievements;
+  const got = list.filter(a => a.date && new Date(a.date + "T00:00:00") <= today).length;
+  $("achCount").textContent = `달성 ${got} / ${list.length}`;
+  $("achList").innerHTML = list.map(a => {
+    const open = a.date && new Date(a.date + "T00:00:00") <= today;
+    return `<div class="ach ${open ? "" : "lock"}"><div class="ic">${open ? a.icon : "🔒"}</div>
+      <div><div class="n">${esc(open ? a.name : "???")}</div>
+      <div class="d">${open ? `D+${dnum(a.date)} · ` : ""}${esc(a.desc)}</div></div></div>`;
+  }).join("");
+}
+
+/* 호감도 */
+function renderLove(){
+  $("hearts").innerHTML = "<span class='cA'>♥♥</span><span class='cB'>♥♥</span><span class='dim'>♡</span>";
+  const t0 = performance.now();
+  (function tk(t){ const p = Math.min(1,(t-t0)/2000); $("syncPct").textContent = (CONFIG.affection*p).toFixed(1)+"%"; if(p<1) requestAnimationFrame(tk); })(t0);
+  $("loveNames").innerHTML = `<span class="cA">${esc(CONFIG.A.code)}</span> ⇄ <span class="cB">${esc(CONFIG.B.code)}</span>`;
+  const f = $("loveFill"); f.style.width = 0; $("loveSys").textContent = "";
+  setTimeout(() => f.style.width = CONFIG.affection + "%", 80);
+  setTimeout(() => {
+    beep(200,.2,"sawtooth"); const s = $("loveSys");
+    s.textContent = CONFIG.loveSystem; s.classList.remove("glitch"); void s.offsetWidth; s.classList.add("glitch");
+  }, 2200);
+}
+
+/* 가방 */
+let itemSel = 0;
+function renderBag(){
+  $("items").innerHTML = CONFIG.items.map((it,i) =>
+    `<div class="item ${i === itemSel ? "sel" : ""}" data-i="${i}"><span class="ic">${it.icon}</span><span>${esc(it.name)}</span><span class="q">×${it.qty}</span></div>`).join("");
+  document.querySelectorAll(".item").forEach(el => el.onclick = () => { beep(); itemSel = +el.dataset.i; renderBag(); });
+  const it = CONFIG.items[itemSel];
+  $("itemDesc").textContent = it.desc;
+  $("pwrow").classList.toggle("on", !!it.locked);
+  if (it.locked) $("pw").placeholder = CONFIG.hint.replace("HINT ▸ ","");
+}
+const norm = s => s.replace(/\s/g,"").toLowerCase();
+function useLetter(){
+  if (norm($("pw").value) === norm(CONFIG.answer)){
+    jingle(); flash();
+    const it = CONFIG.items[0]; it.locked = false; it.name = "열린 편지"; it.icon = "💌";
+    it.desc = "다시 읽으려면 여기를 누르세요."; renderBag();
+    say(CONFIG.letterFrom, CONFIG.letter);
+  } else {
+    beep(150,.2,"sawtooth");
+    const r = $("pwrow"); r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake");
+    say("SYSTEM", "암호가 틀렸습니다. 공범이라면 알 텐데…");
+  }
+}
+$("pwBtn").onclick = useLetter;
+$("pw").addEventListener("keydown", e => e.key === "Enter" && useLetter());
+$("itemDesc").onclick = () => { if (CONFIG.items[itemSel].name === "열린 편지") say(CONFIG.letterFrom, CONFIG.letter); };
+
+/* 저장 */
+$("saveBtn").onclick = () => { jingle(); flash(); say("SYSTEM", CONFIG.saveLine); };
+
+/* 키보드 */
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if ($("dlg").classList.contains("on") && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); next(); return; }
+  if ($("title").classList.contains("on") && (e.key === "Enter" || e.key === " ")){ $("title").click(); return; }
+  if ($("load").classList.contains("on")){
+    if (e.key === "ArrowUp" || e.key === "ArrowDown"){ ynSel = 1 - ynSel; beep(); ynRender(); }
+    if (e.key === "Enter") ynPick(ynSel);
+  }
+});
+</script>
+</body>
+</html>
