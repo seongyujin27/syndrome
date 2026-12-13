@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>비가 바다를 지나는 동안 · LAST SEQUENCE</title>
+<title>비가 바다를 지나는 동안 (Remastered) · LAST SEQUENCE</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#26212c;--soft:#857c8c;--line:rgba(38,33,44,.1);--fire:#d9644c;--sea:#2f87a8;--plum:#dda1dd;--plumD:#a35fa7;
-  --sans:"Pretendard",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  --sans:"Pretendard",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:"Cormorant Garamond","Noto Serif CJK KR",Georgia,serif}
+[style*="--serif"],.lvr.end .c h3,.fc .nm,.fcred .end,.fsym .en,.slip h1{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;user-select:none;-webkit-user-select:none;
@@ -23,7 +24,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .capt b{color:var(--ink);font-weight:500}
 .tip{position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:12.5px;color:#6f6278;z-index:5;transition:opacity .4s}
 .tip i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.22em;margin-left:8px;color:var(--plumD)}
-.set{--w:min(300px,38vw);--h:calc(var(--w) * 1.26);position:relative;width:calc(var(--w) * 2.15);height:var(--h);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.set{--w:min(380px,36vw,58vh);--h:calc(var(--w) * 1.26);position:relative;width:calc(var(--w) * 2.15);height:var(--h);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
 /* 스틸북 몸통 (오른쪽 반 = 트레이, 왼쪽 반 = 속지 패널) */
 .tray{position:absolute;left:calc(var(--w) * 1.075);top:0;width:var(--w);height:100%;border-radius:6px;background:linear-gradient(160deg,#f4f0f5,#e7e1ea);box-shadow:0 40px 70px -40px rgba(50,30,60,.65);display:flex;align-items:center;justify-content:center}
 .tray:before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ddd5e2 0 9%,transparent 9.5%),#ebe5ee;box-shadow:inset 0 2px 7px rgba(60,40,80,.2)}
@@ -31,9 +32,10 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   background:radial-gradient(circle,transparent 0 10%,#f3eef4 10.5% 17%,transparent 17.5%),conic-gradient(from 0deg,#f7c5b6,#f3d9f0,#c9e4f1,#f9e7d2,#e7c8ef,#f7c5b6);box-shadow:0 8px 18px -8px rgba(60,40,80,.5)}
 .disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 40deg,rgba(255,255,255,0),rgba(255,255,255,.65) 8%,rgba(255,255,255,0) 16%,rgba(255,255,255,0) 50%,rgba(255,255,255,.5) 58%,rgba(255,255,255,0) 66%);animation:sh 4s linear infinite}
 @keyframes sh{to{transform:rotate(360deg)}}
-.disc em{position:absolute;left:0;right:0;top:15%;text-align:center;font-style:normal;font-family:var(--mono);font-size:calc(var(--w) * .028);letter-spacing:.32em;color:#8a6a90}
+.disc .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.disc .ring .tt{font-family:var(--sans);font-size:10.5px;letter-spacing:1.4px;font-weight:400;fill:#6d4d72}
+.disc .ring text{font-family:var(--mono);font-size:7.4px;letter-spacing:2.6px;fill:#8a6a90}
 .disc b{position:absolute;left:0;right:0;top:23%;text-align:center;font-weight:300;font-size:calc(var(--w) * .064);line-height:1.15;color:#6d4d72;letter-spacing:.01em}
-.disc span{position:absolute;left:0;right:0;top:68%;text-align:center;font-family:var(--mono);font-size:calc(var(--w) * .03);letter-spacing:.3em;color:#6d4d72}
 .disc.pulse{animation:pl 1.8s ease-in-out infinite}
 @keyframes pl{50%{filter:drop-shadow(0 0 14px rgba(221,161,221,.9))}}
 .left{position:absolute;left:0;top:0;width:var(--w);height:100%;border-radius:6px;background:linear-gradient(160deg,#f7f3f7,#ece6ef);box-shadow:0 40px 70px -40px rgba(50,30,60,.65);opacity:0;transition:opacity .4s .5s}
@@ -66,6 +68,8 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cover .f .t{position:absolute;left:8%;right:8%;bottom:8%;color:#fff}
 .cover .f .t small{font-family:var(--mono);font-size:calc(var(--w) * .03);letter-spacing:.24em}
 .cover .f .t h2{margin-top:8px;font-weight:300;font-size:calc(var(--w) * .1);line-height:1.2}
+.cover .f .t .rm{display:inline-block;margin-top:10px;padding:3px 9px 2px;border:1px solid rgba(255,255,255,.75);border-radius:2px;font-size:calc(var(--w) * .034);letter-spacing:.32em;font-weight:500}
+.mtitle .rm2{display:inline-block;margin-top:12px;padding:4px 12px 3px;border:1px solid rgba(255,255,255,.8);border-radius:2px;font-size:13px;letter-spacing:.4em;font-weight:500;text-shadow:0 2px 12px rgba(40,30,80,.4)}
 .cover .f .t p{margin-top:8px;font-size:calc(var(--w) * .038);opacity:.9}
 .cover .f .st{position:absolute;left:8%;top:6%;font-family:var(--mono);font-size:calc(var(--w) * .028);letter-spacing:.22em;color:rgba(255,255,255,.85)}
 .cover .b{transform:rotateY(180deg);background:linear-gradient(160deg,#f7f3f7,#ece6ef);padding:9%;overflow:visible}
@@ -76,38 +80,55 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .slip{position:absolute;left:calc(var(--w) * 1.04);top:-2%;width:calc(var(--w) * 1.07);height:104%;border-radius:4px;z-index:20;transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .6s .5s;
   background:linear-gradient(170deg,#fbf9fb,#efe9f1);box-shadow:0 50px 80px -40px rgba(50,30,60,.65),inset 0 0 0 1px rgba(60,40,80,.06);display:flex;flex-direction:column;justify-content:space-between;padding:9% 9%}
 .slip.off{transform:translateY(-130%) rotate(-4deg);opacity:0}
-.slip .lim{font-family:var(--mono);font-size:calc(var(--w) * .03);letter-spacing:.24em;color:var(--plumD);display:flex;justify-content:space-between}
-.slip h1{font-weight:200;font-size:calc(var(--w) * .14);line-height:1;letter-spacing:.02em}
-.slip h1 small{display:block;margin-top:10px;font-size:.26em;letter-spacing:.3em;color:var(--soft)}
-.slip .win{position:absolute;left:9%;right:9%;top:26%;height:36%;border-radius:2px;background:linear-gradient(150deg,#3a3c6e,#b08ac6 60%,#f2c1b2);opacity:.9}
-.slip .no{font-family:var(--mono);font-size:calc(var(--w) * .03);letter-spacing:.16em;color:var(--soft)}
+.slip .lim{font-family:var(--mono);font-size:calc(var(--w) * .04);letter-spacing:.12em;color:var(--plumD);display:flex;justify-content:space-between}
+.slip h1{position:absolute;left:9%;right:9%;top:22%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;color:#fff;font-family:var(--serif);font-weight:500;font-size:calc(var(--w) * .15);line-height:.98;letter-spacing:.005em;text-shadow:0 2px 16px rgba(50,30,90,.3)}
+.slip h1 small{display:block;margin:0 0 16px;font-family:var(--sans);font-size:calc(var(--w) * .032);letter-spacing:.34em;padding-left:.34em;font-weight:500;color:rgba(255,255,255,.92)}
+.slip h1 .l1,.slip h1 #slSeq{font-style:italic}
+.slip .win{position:absolute;left:9%;right:9%;top:22%;bottom:24%;border-radius:2px;background:linear-gradient(150deg,#3a3c6e,#b08ac6 60%,#f2c1b2);opacity:.9}
+.slip .no{white-space:nowrap;font-family:var(--mono);font-size:calc(var(--w) * .04);letter-spacing:.04em;color:var(--soft)}
 .slip .no b{color:var(--ink);font-weight:500}
 .slip .seal{position:absolute;right:-10px;top:42%;padding:6px 10px;background:var(--plumD);color:#fff;font-family:var(--mono);font-size:calc(var(--w) * .028);letter-spacing:.2em;transform:rotate(90deg);transform-origin:right top}
 /* 블루레이 플레이어 (덱) */
-#bdk{--pw:min(330px,28vw);position:fixed;z-index:30;right:6vw;top:50%;width:var(--pw);height:calc(var(--pw) * .3);transform:translate(150%,-50%);opacity:0;transition:transform 1.1s cubic-bezier(.25,.8,.2,1),opacity .6s}
+#bdk{--pw:min(270px,20vw);position:fixed;z-index:30;right:4vw;top:50%;width:var(--pw);height:calc(var(--pw) * .3);transform:translate(150%,-50%);opacity:0;transition:transform .75s cubic-bezier(.25,.8,.2,1),opacity .45s}
 #bdk.up{transform:translate(0,-50%);opacity:1}
 #bdk .top{position:absolute;left:3%;right:3%;top:0;height:34%;border-radius:10px 10px 2px 2px;background:linear-gradient(180deg,#f2eef4,#fbf9fc);box-shadow:inset 0 1px 0 #fff;transform:perspective(300px) rotateX(38deg);transform-origin:bottom}
 #bdk .front{position:absolute;left:0;right:0;top:32%;bottom:0;border-radius:4px 4px 12px 12px;background:linear-gradient(180deg,#fdfcfd,#ebe6ee);box-shadow:0 30px 44px -24px rgba(60,40,90,.55),0 3px 8px -3px rgba(60,40,90,.2),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(80,60,100,.07)}
-#bdk .slot{position:absolute;left:7%;width:52%;top:46%;height:6%;border-radius:3px;background:#2c2733;box-shadow:inset 0 1px 2px #000,0 1px 0 #fff}
+#bdk .slot{position:absolute;left:7%;width:42%;top:46%;height:6%;border-radius:3px;background:#2c2733;box-shadow:inset 0 1px 2px #000,0 1px 0 #fff}
 #bdk .logo{position:absolute;left:7%;bottom:12%;font-weight:600;font-size:calc(var(--pw) * .036);color:#4a5f8c;letter-spacing:.01em}
-#bdk .disp{position:absolute;right:6%;top:24%;width:28%;height:44%;border-radius:4px;background:linear-gradient(180deg,#26212c,#1a1620);box-shadow:inset 0 1px 3px #000,0 1px 0 #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--mono);font-size:calc(var(--pw) * .03);letter-spacing:.14em;color:#8ea9e8;text-shadow:0 0 6px rgba(140,170,240,.8);white-space:nowrap}
+#bdk .disp{position:absolute;right:5%;top:24%;width:38%;height:44%;border-radius:4px;background:linear-gradient(180deg,#26212c,#1a1620);box-shadow:inset 0 1px 3px #000,0 1px 0 #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--mono);font-size:calc(var(--pw) * .03);letter-spacing:.14em;color:#8ea9e8;text-shadow:0 0 6px rgba(140,170,240,.8);white-space:nowrap}
 #bdk .btns{position:absolute;right:6%;bottom:12%;display:flex;gap:calc(var(--pw) * .025)}
 #bdk .btns i{width:calc(var(--pw) * .028);height:calc(var(--pw) * .028);border-radius:50%;background:linear-gradient(#fff,#ddd6e0);box-shadow:0 1px 2px rgba(60,40,80,.3)}
-#bdk .led{position:absolute;left:62%;top:47%;width:calc(var(--pw) * .018);height:calc(var(--pw) * .018);border-radius:50%;background:#d6cfda;transition:.4s}
+#bdk .led{position:absolute;left:52%;top:47%;width:calc(var(--pw) * .018);height:calc(var(--pw) * .018);border-radius:50%;background:#d6cfda;transition:.4s}
 #bdk.on .led{background:#7fa6f0;box-shadow:0 0 8px #7fa6f0}
-#bdk .trw{position:absolute;left:7%;width:52%;top:calc(32% + 68% * .52);height:calc(var(--pw) * .5);overflow:hidden;pointer-events:none}
-#bdk .tray2{position:absolute;inset:0;transform:translateY(-100%);transition:transform .9s cubic-bezier(.5,0,.2,1);border-radius:0 0 8px 8px;background:linear-gradient(180deg,#2e2935,#3c3644 60%,#4a4352);box-shadow:inset 0 -2px 3px rgba(255,255,255,.08)}
+#bdk .trw{position:absolute;left:7%;width:42%;top:calc(32% + 68% * .52);height:calc(var(--pw) * .5);overflow:hidden;pointer-events:none}
+#bdk .tray2{position:absolute;inset:0;transform:translateY(-100%);transition:transform .6s cubic-bezier(.5,0,.2,1);border-radius:0 0 8px 8px;background:linear-gradient(180deg,#2e2935,#3c3644 60%,#4a4352);box-shadow:inset 0 -2px 3px rgba(255,255,255,.08)}
 #bdk .tray2:before{content:"";position:absolute;left:8%;right:8%;top:16%;height:68%;border-radius:50%;background:radial-gradient(ellipse,#25212b 0 60%,#1c1921 70%);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
 #bdk.open .tray2{transform:none}
 #bdk .td{position:absolute;left:10%;right:10%;top:18%;height:64%;border-radius:50%;opacity:0;
   background:radial-gradient(ellipse,transparent 0 10%,#f3eef4 10.5% 17%,transparent 17.5%),conic-gradient(from 0deg,#f7c5b6,#f3d9f0,#c9e4f1,#f9e7d2,#e7c8ef,#f7c5b6)}
 #bdk .td.in{opacity:1}
-#bdk .ph{position:absolute;left:7%;width:52%;top:calc(67% + var(--pw) * .5 + 12px);font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:#4a5f8c;text-align:center;opacity:0;transition:opacity .4s}
+#bdk .td .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bdk .td .ring .tt{font-family:var(--sans);font-size:10.5px;letter-spacing:1.4px;fill:#6d4d72}
+#bdk .td .ring text{font-family:var(--mono);font-size:7.4px;letter-spacing:2.6px;fill:#8a6a90}
+#bdk .ph{position:absolute;left:7%;width:42%;top:calc(67% + var(--pw) * .5 + 12px);font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:#4a5f8c;text-align:center;opacity:0;transition:opacity .4s}
 #bdk.open .ph{opacity:1;animation:hb2 1.6s ease-in-out infinite}
 #bdk.open .trw{pointer-events:auto;cursor:pointer}
 @keyframes hb2{50%{transform:translateY(4px)}}
 #bdk.zoom{transition:transform 1.3s cubic-bezier(.6,0,.3,1),opacity 1s .3s;transform:translate(0,-50%) scale(3.2);opacity:0}
 #bdk.zoom .ph{display:none}
+#bdk .disp.time{letter-spacing:.02em;font-size:calc(var(--pw) * .033);gap:1px}
+#bdk .disp.time i{font-style:normal;margin-right:5px;animation:blk 1s steps(1) infinite}
+#bdk .disp.time b{font-weight:400}
+@keyframes blk{50%{opacity:.3}}
+#bdk .ptc{position:absolute;right:6%;top:calc(100% + 12px);font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#4a5f8c;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:.6s}
+#bdk .ptc.on{opacity:1;transform:none}
+.mclock{position:absolute;left:0;right:0;top:7vh;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(40,30,80,.35);pointer-events:none}
+.mclock small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;opacity:.85}
+.mclock .mc{margin-top:8px;font-weight:200;font-size:clamp(44px,6.4vw,92px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mclock .mc i{font-style:normal;font-size:.32em;font-weight:300;margin:0 .35em 0 .12em;opacity:.8;letter-spacing:.05em}
+.mclock .mc i:last-of-type{margin-right:0}
+.mclock p{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.3em;opacity:.9}
+.mfoot .ptime b{font-weight:400}
 #wash{position:fixed;inset:0;z-index:28;pointer-events:none;background:radial-gradient(ellipse at 76% 50%,rgba(150,175,235,.3),rgba(221,161,221,.18) 30%,rgba(221,161,221,0) 60%);opacity:0;transition:opacity 1.4s}
 #wash.on{opacity:1}
 .fly{position:fixed;z-index:31;border-radius:50%;transition:all .9s cubic-bezier(.55,0,.25,1);pointer-events:none}
@@ -117,10 +138,155 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu.on{opacity:1;pointer-events:auto}
 #home:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 0% 100%,rgba(52,42,92,.55),rgba(52,42,92,0) 55%),radial-gradient(ellipse at 100% 0%,rgba(52,42,92,.35),rgba(52,42,92,0) 50%);pointer-events:none}
 #home{position:absolute;inset:0;transition:opacity .5s}
-#bg{position:absolute;inset:0;width:100%;height:100%}
-.mtitle{position:absolute;right:6vw;top:12vh;text-align:right;max-width:60vw}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+#menu.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#menu #home{height:100vh;height:100svh;position:relative}
+#flow{position:relative;display:none;padding:6vh 6vw 10vh;background:linear-gradient(180deg,rgba(52,44,92,0),rgba(52,44,92,.62) 8%,rgba(44,40,84,.8))}
+#menu.scroll #flow{display:block}
+.fsec{max-width:1000px;margin:0 auto;padding:9vh 0 4vh}
+.fh{margin-bottom:5vh}.fh small{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;opacity:.8}.fh h2{margin-top:8px;font-weight:200;font-size:clamp(28px,3.6vw,46px)}
+.fscn{display:flex;flex-direction:column}
+.fscn button{display:grid;grid-template-columns:54px 70px 1fr;gap:16px;align-items:baseline;text-align:left;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);color:#fff;transition:background .3s}
+.fscn button:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.fscn button:hover{background:rgba(255,255,255,.06)}
+.fscn b{font-weight:200;font-size:28px}.fscn small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.75}
+.fscn h3{font-weight:400;font-size:17px}.fscn q{display:block;margin-top:6px;font-size:13.5px;opacity:.78;quotes:none}
+.fend{text-align:center;padding-top:14vh}.fend small{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;opacity:.8}
+.fend .fclk{margin-top:16px;font-weight:200;font-size:clamp(46px,8vw,104px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fend .fclk i{font-style:normal;font-size:.3em;margin:0 .35em 0 .12em;opacity:.8}.fend .fclk i:last-of-type{margin-right:0}
+.fend #fEpi{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);opacity:.95}
+.fend .fsince{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;opacity:.8}
+.fend h2{margin-top:14px;font-weight:200;font-size:clamp(32px,5vw,64px)}.fend p{max-width:560px;margin:22px auto 0;font-size:14.5px;line-height:1.9;opacity:.9}
+.fend a{display:inline-block;margin-top:30px;padding:10px 20px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:#fff}
+.fend button{display:block;margin:26px auto 0;font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:#fff;opacity:.8}
+.lvx{position:relative;padding:10px 0 20px;container-type:inline-size}
+.lvl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lvl path{fill:none;stroke-width:2;stroke-linecap:round}
+#lvA{stroke:#ffc2d8}#lvB{stroke:#bcd6ff}#lvC{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(255,220,240,.8))}
+.lvhd{display:grid;grid-template-columns:1fr 1fr;margin-bottom:34px;text-align:center}
+.lvhd b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,44px)}.lvhd span{font-size:12.5px;opacity:.8;letter-spacing:.08em}
+.lvr{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;margin:0 0 54px;opacity:.15;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.lvr.in{opacity:1;transform:none}
+.lvr .l{text-align:right;padding-right:calc(25cqw - 32px + 18px)}.lvr .r{padding-left:calc(25cqw - 32px + 18px)}
+.lvr .l,.lvr .r{grid-row:1}.lvr .l{grid-column:1}.lvr .m{grid-column:2}.lvr .r{grid-column:3}
+.lvr small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;opacity:.75;margin-bottom:6px}
+.lvr p{font-size:14px;line-height:1.8}
+.lvr .m{position:relative}.lvr .scr{position:absolute;left:50%;top:22px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;opacity:.8;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.12)}
+.lvr[data-y]:before{content:"";position:absolute;left:25%;right:25%;top:28px;border-top:1px dashed rgba(255,255,255,.45)}
+.lvr.mg,.lvr.one{grid-template-columns:1fr}
+.lvr .c{grid-column:1;text-align:center;max-width:460px;margin:0 auto;padding:16px 22px;border-radius:14px;background:rgba(48,40,86,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);position:relative}
+.lvr .c h3{font-weight:300;font-size:clamp(20px,2.4vw,28px);line-height:1.35;margin-bottom:6px}
+.lvr.end .c h3{font-family:var(--serif);font-style:italic;font-size:clamp(64px,11vw,140px);line-height:1;font-weight:500;margin:6px 0 0}
+.lvr.mg .c{max-width:620px}.lvr.mg .c h3{white-space:nowrap;font-size:clamp(15px,2.2vw,26px)}
+.lvr.end .c{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+.pf{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.pf{display:grid;grid-template-columns:1fr 1fr}.pf .pr{display:contents}
+.pf .pc{padding:18px 30px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;line-height:1.75}
+.pf .pc.s{border-right:1px solid rgba(255,255,255,.24);background:linear-gradient(90deg,rgba(242,163,184,.10),transparent)}
+.pf .pc.o{background:linear-gradient(270deg,rgba(159,195,239,.10),transparent)}
+.pf .pc small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;opacity:.7;margin-bottom:5px}
+.pf .ph .pc{padding:0;border-top:0}
+.pf .pp{aspect-ratio:4/4.4;background-position:center 18%!important;background-size:cover!important;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.03)) center/cover no-repeat;display:grid;place-items:center}
+.pf .pc.s .pp{background-color:rgba(242,163,184,.18)}.pf .pc.o .pp{background-color:rgba(159,195,239,.18)}
+.pf .pp b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:110px;opacity:.35}
+.pf .pp[style] b{display:none}
+.pf .nm .pc{padding:22px 26px 18px}
+.pf .lvb{display:inline-block;width:max-content;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;padding:4px 8px;border:1px solid rgba(255,255,255,.6);border-radius:3px}
+.pf .nm h3{margin-top:14px;font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.1}
+.pf .nm p{margin-top:4px;font-family:var(--serif);font-style:italic;font-size:19px;opacity:.9}
+.pf .tx{font-size:15px;line-height:1.95}
+.ftt{font-family:var(--serif);font-style:italic;font-weight:500!important;font-size:clamp(38px,5.4vw,68px)!important;line-height:1.05}
+.pf .tg{display:flex;flex-wrap:wrap;gap:6px}.pf .tg span{font-size:12px;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.pf .ln{font-size:15px;line-height:1.85;font-weight:500}
+.ftabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.ftabs button{font-size:12.5px;letter-spacing:.08em;padding:9px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;opacity:.8;transition:.25s}
+.ftabs button.on{background:#fff;color:#5a3f72;opacity:1;border-color:#fff}
+.spx{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.24);animation:fin .5s}
+.spx .sc{padding:26px 30px 30px;min-height:220px}
+.spx .sc.s{border-right:1px solid rgba(255,255,255,.24);background:linear-gradient(160deg,rgba(242,163,184,.14),rgba(255,255,255,.03))}
+.spx .sc.o{background:linear-gradient(200deg,rgba(159,195,239,.14),rgba(255,255,255,.03))}
+.spx small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.26em;opacity:.75;margin-bottom:14px}
+.spx .bd{font-size:15px;line-height:1.95}.spx .bd p+p{margin-top:12px}
+.spx .sc.r{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);text-align:center;min-height:0}
+.tpi{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}.tpi:first-child{border-top:0;padding-top:0}
+.tpi .tn{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;opacity:.85;font-feature-settings:"lnum" 1}
+.tpi h4{font-weight:500;font-size:16px;margin-bottom:8px}
+.tpi p{font-size:14px;line-height:1.85;margin-top:6px}.tpi em{display:inline-block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;opacity:.65;width:64px}
+.tpi.ng{grid-template-columns:64px 1fr}.tpi.ng .tn{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.14em;padding-top:4px}.tpi.ng p{opacity:.9!important}
+.tpi p+p{opacity:1}.tpi p:first-of-type{opacity:.72}
+.tpr span{font-size:14px;opacity:.75}.tpr b{display:block;font-weight:200;font-size:22px;margin:6px 0}.tpr p{max-width:620px;margin:0 auto;font-size:15.5px;line-height:1.9}
+.dpill{display:inline-block;margin-top:12px;padding:5px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;background:rgba(255,255,255,.1)}
+.dpill:empty{display:none}
+#party{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(120,90,170,.55),rgba(40,30,80,.82));color:#fff;text-align:center;opacity:0;transition:opacity .8s}
+#party.on{display:grid}#party.vis{opacity:1}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+#party .pin{position:relative;padding:0 8vw}
+#party small{font-family:var(--mono);font-size:11px;letter-spacing:.5em}
+#party h2{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(72px,14vw,170px);line-height:1;font-feature-settings:"lnum" 1;text-shadow:0 6px 40px rgba(255,190,230,.45)}
+#party p{margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;opacity:.85}
+#party em{display:block;margin-top:22px;font-family:var(--serif);font-size:clamp(20px,2.4vw,28px)}
+#party button{margin-top:36px;font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:#fff;padding:10px 20px;border:1px solid rgba(255,255,255,.6);border-radius:999px;animation:hb3 1.8s ease-in-out infinite}
+#egg{position:fixed;left:50%;bottom:12vh;z-index:85;transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,1.5,.5,1);padding:18px 26px;border-radius:14px;background:#fff;color:#5a3f72;text-align:center;box-shadow:0 20px 50px -20px rgba(30,20,60,.6);min-width:240px}
+#egg.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#egg small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;opacity:.7;margin-bottom:6px}
+#egg b{font-size:17px;font-weight:600}
+.fsub{margin-top:10px;font-size:12.5px;opacity:.7}
+.fcast{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fcast:after{content:"×";position:absolute;left:50%;top:92px;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#6d4d8a;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px -8px rgba(40,30,80,.5)}
+.fc{position:relative;overflow:hidden;border-radius:16px;padding:28px 26px 30px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);min-height:420px}
+.fc:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);top:-140px;opacity:.55}
+.fc.s:before{background:#f2a3b8;right:-120px}.fc.o:before{background:#9fc3ef;left:-120px}
+.fc .lv{position:relative;display:inline-block;width:max-content;max-width:100%;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;padding:5px 9px;border:1px solid rgba(255,255,255,.6);border-radius:3px}
+.fc .nm{position:relative;margin-top:22px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(40px,5.6vw,72px);line-height:.9}
+.fc .rn{position:relative;margin-top:6px;font-size:13.5px;opacity:.8;letter-spacing:.06em}
+.fc .pn{position:relative;margin-top:24px;display:none;animation:fin .5s}
+.fc .pn.on{display:block}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+.fc .pn p{font-size:14.5px;line-height:1.95}
+.fc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.fc .tg span{font-size:12px;padding:5px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.fc dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid rgba(255,255,255,.2)}
+.fc dt,.fc dd{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:13px}
+.fc dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;opacity:.75;padding-right:18px;align-self:center}
+.fc .ln{font-size:clamp(16px,1.8vw,19px);line-height:1.8;font-weight:500}
+.fc .ln:before{content:"“";display:block;font-family:var(--serif);font-size:60px;line-height:.5;margin-bottom:10px;opacity:.85}
+.fc .bg{position:absolute;right:-6px;bottom:-34px;font-family:var(--serif);font-style:italic;font-size:170px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);pointer-events:none}
+.fnotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fn{position:relative;text-align:left;color:#fff;padding:24px 24px 40px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);min-height:180px;transition:background .3s}
+.fn:hover{background:rgba(255,255,255,.13)}
+.fn .k{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;opacity:.75}
+.fn .d{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em}.fn .d b{color:#ffd0e6}.fn.flip .d b{color:#cfe2ff}
+.fn .v{margin-top:12px;font-size:clamp(16px,1.8vw,19px);line-height:1.65;font-weight:500;transition:opacity .22s,transform .3s}
+.fn.sw .v{opacity:0;transform:translateY(6px)}
+.fn .h{position:absolute;right:22px;bottom:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;opacity:.6}
+.fsym{text-align:center;padding:10px 0 50px}
+.fsym .en{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(46px,9vw,120px);line-height:1;background:linear-gradient(100deg,#fff 20%,#ffc6de 42%,#c9dcff 60%,#fff 82%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-250% 0}}
+.fsym p{margin-top:20px;font-size:14.5px;line-height:1.9;opacity:.88}
+.flex{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.flex button{position:relative;text-align:left;color:#fff;padding:26px 22px 28px;border-right:1px solid rgba(255,255,255,.22)}
+.flex button:last-child{border-right:0}
+.flex .w{font-size:clamp(28px,3.6vw,46px);font-weight:300;transition:color .3s}.flex .e{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;opacity:.75;margin-top:4px}
+.flex .d{max-height:0;overflow:hidden;font-size:13.5px;line-height:1.85;opacity:.9;transition:max-height .6s,margin .4s}
+.flex .on .d{max-height:240px;margin-top:16px}.flex .on .w{color:#ffd0e6}
+.flex .pl{position:absolute;right:20px;top:28px;font-size:22px;font-weight:200;transition:transform .4s}.flex .on .pl{transform:rotate(45deg)}
+.fmq{overflow:hidden;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);padding:18px 0;margin-top:50px;white-space:nowrap}
+.fmq .tr{display:inline-flex;gap:42px;padding-left:42px;animation:mq 26s linear infinite}
+.fmq span{font-size:clamp(22px,3.4vw,40px);font-weight:300}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fcred{position:relative;height:100vh;height:100svh;overflow:hidden;margin:6vh -6vw 0;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.fcred .roll{position:absolute;left:0;right:0;top:100%;text-align:center;animation:roll 36s linear infinite}
+.fcred:hover .roll{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(calc(-100% - 100vh))}}
+.fcred .blk{margin:0 auto 64px;max-width:520px;padding:0 20px}
+.fcred .k{font-family:var(--mono);font-size:10px;letter-spacing:.36em;opacity:.7;margin-bottom:12px}
+.fcred .vv{font-size:19px;line-height:1.6;font-weight:400}
+.fcred .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:15px;line-height:2}.fcred .row span:first-child{text-align:right;opacity:.75}.fcred .row span:last-child{text-align:left}
+.fcred .end{font-family:var(--serif);font-style:italic;font-size:clamp(48px,9vw,110px);line-height:.95;margin-top:40px}
+.mfoot .scr{animation:hb3 1.8s ease-in-out infinite}
+@keyframes hb3{50%{transform:translateY(4px)}}
+.mtitle{position:absolute;right:6vw;top:31vh;text-align:right;max-width:60vw}
 .mtitle small{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;opacity:.85}
-.mtitle h1{margin-top:12px;font-weight:200;font-size:clamp(34px,5.4vw,74px);line-height:1.1;letter-spacing:.01em;text-shadow:0 4px 30px rgba(40,20,60,.35)}
+.mtitle h1{margin-top:12px;font-weight:200;font-size:clamp(32px,4.4vw,62px);line-height:1.1;letter-spacing:.01em;text-shadow:0 4px 30px rgba(40,20,60,.35)}
 .mtitle p{margin-top:12px;font-size:14px;opacity:.9}
 .mtitle .ls{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.5em}
 .mlist{position:absolute;left:6vw;bottom:13vh;display:flex;flex-direction:column;gap:6px}
@@ -207,18 +373,28 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .endcard .row a,.endcard .row button{font-size:13px;padding:11px 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none}
 .endcard .row button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .endcard .fin{margin-top:4vh;font-family:var(--mono);font-size:11px;letter-spacing:.5em}
-@media(max-width:900px){
+@media(max-width:1100px){
+  .set{--w:min(44vw,34vh)}
   #bdk{--pw:min(300px,78vw);right:auto;left:50%;top:9vh;transform:translate(-50%,-180%)}
   #bdk.up{transform:translate(-50%,0)}
   #bdk.zoom{transform:translate(-50%,0) scale(3)}
   #wash{background:radial-gradient(ellipse at 50% 15%,rgba(150,175,235,.3),rgba(221,161,221,.18) 30%,rgba(221,161,221,0) 60%)}
 }
 @media(max-width:760px){
-  .set{--w:42vw}
   .cover .b p{display:none}
-  .mtitle{left:6vw;right:6vw;max-width:none;top:10vh}
+  .mtitle{left:6vw;right:6vw;max-width:none;top:26vh}
+  .mclock{top:6vh}
+  .mclock .mc{font-size:clamp(34px,11vw,56px)}
   .mlist{bottom:15vh}
   .chs{grid-template-columns:1fr 1fr}
+  .tpi{grid-template-columns:34px 1fr;gap:10px}.tpi .tn{font-size:24px}.tpi.ng{grid-template-columns:52px 1fr}.tpi em{display:block;width:auto;margin-bottom:2px}
+  .spx{grid-template-columns:1fr}.spx .sc.s{border-right:0;border-bottom:1px solid rgba(255,255,255,.24)}.spx .sc{padding:20px 22px;min-height:140px}.spx .bd{font-size:14px}
+  .pf{grid-template-columns:1fr;background:none;border:0;gap:0}.pf .pc.s{order:1}.pf .pc.o{order:2}.pf .pc{border-right:0!important;padding:14px 22px;font-size:14px}
+  .pf .ph .pc.o{margin-top:26px}.pf .ph .pc{border-radius:18px 18px 0 0;overflow:hidden}.pf .pc:not(.ph .pc){background-color:rgba(255,255,255,.05)}
+  .pf .nm .pc{padding:20px 22px 14px}.pf .nm h3{font-size:36px}.pf .tx{font-size:14px}.pf .pp{aspect-ratio:4/4.6}.pf .pp b{font-size:110px}
+  .lvr{grid-template-columns:1fr 26px 1fr}.lvr .l{padding-right:calc(14cqw - 3px)}.lvr .r{padding-left:calc(14cqw - 3px)}.lvr[data-y]:before{left:36%;right:36%}.lvhd>div:first-child{text-align:right;padding-right:calc(14cqw - 3px)}.lvhd>div:last-child{text-align:left;padding-left:calc(14cqw - 3px)}.lvhd b{font-size:26px}.lvr p{font-size:12.5px;line-height:1.7}.lvr .scr{font-size:8.5px;letter-spacing:.1em;top:24px}
+  .fcast,.fnotes,.flex{grid-template-columns:1fr}.fcast:after{display:none}.flex button{border-right:0;border-bottom:1px solid rgba(255,255,255,.22)}.fc{min-height:0}.fcred .row{font-size:13.5px}
+  .fscn button{grid-template-columns:40px 1fr;gap:4px 12px}.fscn button small{grid-column:2}.fscn button div{grid-column:2}
   .cr > div:not(.k){padding:28px 10px 12px;font-size:12.5px}.cr .q{font-size:13.5px}
   .sub{padding:8vh 5vw 10vh}
   .endcard .clock .h{width:100%}
@@ -232,10 +408,10 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="capt">COLLECTOR'S EDITION · <b>LAST SEQUENCE</b></div>
 <div id="unbox">
   <div class="set" id="set">
-    <div class="tray"><div class="disc" id="disc"><em>Blu-ray Disc</em><b>LAST<br>SEQUENCE</b><span>200 DAYS EDITION</span></div></div>
+    <div class="tray"><div class="disc" id="disc"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arcR" d="M 100,185 A 85,85 0 0 1 100,15 A 85,85 0 0 1 100,185"/><path id="arcB" d="M 28,100 A 72,72 0 0 0 172,100"/></defs><text class="tt"><textPath href="#arcB" startOffset="44%" text-anchor="middle">비가 바다를 지나는 동안</textPath></text><text><textPath href="#arcR" startOffset="45.8%" text-anchor="middle">Blu-ray · REMASTERED</textPath></text><text><textPath href="#arcR" startOffset="77.8%" text-anchor="middle">LAST SEQUENCE · 200</textPath></text></svg></div></div>
     <div class="cover" id="cover">
-      <div class="f" id="coverF"><div class="rain"></div><div class="st">Blu-ray · 2026</div>
-        <div class="t"><small>성유진 주연</small><h2>비가 바다를<br>지나는 동안</h2><p>그리고, 그 바다가 기억하던 단 한 사람</p></div></div>
+      <div class="f" id="coverF"><div class="rain"></div><div class="st">Blu-ray · ORIGINAL RELEASE 2019</div>
+        <div class="t"><small>성유진 주연</small><h2>비가 바다를<br>지나는 동안</h2><div class="rm">REMASTERED 2026</div><p>그리고, 그 바다가 기억하던 단 한 사람</p></div></div>
       <div class="b"><small>LINER NOTE</small><h3>“중학생 이준희의 최애작”</h3><div class="goods" id="goods">
       <div class="g booklet" data-go="cast"><small>BOOKLET</small><b>주연, 그리고<br>여주인공</b></div>
       <div class="g pcA" data-go="cast"></div>
@@ -247,34 +423,66 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div class="slip" id="slip">
       <div class="lim"><span>LIMITED</span><span id="slipNo"></span></div>
       <div class="win"></div>
-      <h1>LAST<br>SEQUENCE<small>200 DAYS EDITION</small></h1>
+      <h1><small id="slEd">200 DAYS EDITION</small><span class="l1">Last</span><span id="slSeq">Sequence</span></h1>
       <div class="no">성유진 · 이준희 · <b id="slipD"></b></div>
       <div class="seal">SEALED</div>
     </div>
   </div>
 </div>
 <div id="wash"></div>
+<div id="party"><canvas id="fw"></canvas><div class="pin"><small>TODAY</small><h2>200 Days</h2><p>2026.05.31 — 2026.12.16</p><em>Forever lost in a midsummer fever</em><button id="partyGo">TAP TO CONTINUE</button></div></div>
+<div id="egg"></div>
 <div id="bdk"><div class="top"></div><div class="trw" id="trw"><div class="tray2"><div class="td" id="td"></div></div></div><div class="front"><div class="slot"></div><span class="led"></span><div class="disp" id="disp">HELLO</div><div class="logo">Blu-ray</div><div class="btns"><i></i><i></i><i></i></div></div><div class="ph">PUSH ↑ CLOSE</div></div>
-<div class="tip" id="tip">눌러서 포장을 벗겨 보세요<i>TAP</i></div>
+<div class="tip" id="tip"><i style="margin:0">TAP</i></div>
 
 <!-- 2 · 메뉴 -->
 <div id="menu">
   <canvas id="bg"></canvas>
   <div id="home">
-    <div class="mtitle"><small>성유진 주연 · LAST SEQUENCE</small><h1>비가 바다를<br>지나는 동안</h1><p id="mSub"></p><div class="ls">200 DAYS EDITION</div></div>
+    <div class="mtitle"><small>LAST SEQUENCE</small><h1>비가 바다를<br>지나는 동안</h1><div class="rm2">REMASTERED</div><div class="ls">ORIGINAL 2019 · 200 DAYS EDITION</div></div>
+    <div class="mclock"><small>TIME TOGETHER</small><div class="mc"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><p id="mSub"></p><span class="dpill" id="dPill"></span></div>
     <nav class="mlist" id="mlist">
       <button data-v="play"><i></i>PLAY MOVIE</button>
-      <button data-v="scenes"><i></i>SCENE SELECTION</button>
       <button data-v="cast"><i></i>CAST</button>
+      <button data-v="scenes"><i></i>SCENE SELECTION</button>
       <button data-v="special"><i></i>SPECIAL FEATURES</button>
       <button data-v="audio"><i></i>AUDIO</button>
     </nav>
-    <div class="mfoot"><span>↑↓ SELECT · ENTER</span><button id="eject">⏏ EJECT</button></div>
+    <div class="mfoot"><span>↑↓ SELECT · ENTER</span><span class="scr">SCROLL ↓</span><button id="eject">⏏ EJECT</button></div>
+  </div>
+  <div id="flow">
+    <section class="fsec" id="lives"><div class="fh"><small>CAST · TWO LIVES</small><h2 class="ftt">Two Sequences</h2></div>
+      <div class="lvx" id="lv"><svg class="lvl" id="lvSvg" preserveAspectRatio="none"><path id="lvA"/><path id="lvB"/><path id="lvC"/></svg>
+        <div class="lvhd"><div><b>SYNDROME</b><span>성유진</span></div><div><b>OPAL</b><span>이준희</span></div></div>
+        <div class="lvr"><div class="l"><small>2007 · 8세</small><p>아역배우 ‘유진’ 데뷔</p></div><div class="m"></div><div class="r"></div></div>
+        <div class="lvr"><div class="l"><small>2014 · 15세</small><p>‘국민 남동생’</p></div><div class="m"></div><div class="r"></div></div>
+        <div class="lvr" data-y="2019"><div class="l"><small>2019 · 20세</small><p>‘청춘 스타’, &lt;비가 바다를 지나는 동안&gt; 개봉</p></div><div class="m"><i class="scr">스크린 너머로</i></div><div class="r"><small>2019 · 16세</small><p>혼자가 된 그녀를 위로한 &lt;비가 바다를 지나는 동안&gt; 영화.</p></div></div>
+        <div class="lvr"><div class="l"><small>2021 · 22세</small><p>‘유진 신드롬’</p></div><div class="m"></div><div class="r"></div></div>
+        <div class="lvr"><div class="l"><small>2022 · 23세</small><p>각성의 순간은 찬란했다. 코드네임 ‘신드롬’ 탄생</p></div><div class="m"></div><div class="r"><small>2022 · 19세</small><p>10대의 끝자락을 달리던 소녀</p></div></div>
+        <div class="lvr"><div class="l"><small>AEGIS</small><p>S-Class Vanguard (Team 2) Sentinel</p></div><div class="m"></div><div class="r"><small>BUT…</small><p>첫사랑과 친구들이 남긴 지워지지 않는 흉터</p></div></div>
+        <div class="lvr"><div class="l"><small>2026.03.13 · 27세</small><p>스물일곱의 생일. 화려하지만 지루했다.</p></div><div class="m"></div><div class="r"><small>2026.03.13 · 23세</small><p>스물 셋의 두번째 생일, 코드네임 ‘오팔’ 탄생.</p></div></div>
+        <div class="lvr mg" id="lvMerge"><div class="c"><small>2026.06.13</small><h3>폭주 직전의 센티넬 · 지각한 임시 파트너</h3><p>불길과 바다의 비합리적인 끌림의 시작이었다.</p></div></div>
+        <div class="lvr one"><div class="c"><small>07.01 · 99.2%</small><p>“내가 잡았다.”</p></div></div>
+        <div class="lvr one"><div class="c"><small>08.13 · 진짜 이름</small><p>'이준희'와 '성유진'을 처음으로 교환한 밤.</p></div></div>
+        <div class="lvr one"><div class="c"><small>09.30 · BLACK-OUT</small><p>탈출구 대신, 크레이터를 기어 올라 그에게 돌아왔다.</p></div></div>
+        <div class="lvr one end"><div class="c"><small style="margin-bottom:22px">2026.12.16</small><h3>200 DAYS</h3></div></div>
+      </div></section>
+    <section class="fsec" id="secCast"><div class="fh"><small>CAST</small><h2 class="ftt">Leading Man, Leading Lady</h2></div>
+      <div class="pf" id="fCast"></div></section>
+    <section class="fsec" id="secScn"><div class="fh"><small>SCENE SELECTION · 10 CHAPTERS</small><h2 class="ftt">Ten Scenes, One Summer</h2></div><div class="fscn" id="fScn"></div></section>
+    <section class="fsec" id="secSpecial"><div class="fh"><small>SPECIAL FEATURES · BONUS DISC</small><h2 class="ftt">Behind the Sequence</h2></div>
+      <div class="ftabs" id="spTabs"><button data-t="bh" class="on">Background</button><button data-t="ch">Turning Point</button><button data-t="ng">NG · TMI</button></div>
+      <div class="spx" id="spx"></div></section>
+    <section class="fsec" id="secNotes"><div class="fh"><small>DIRECTOR'S NOTES</small><h2 class="ftt">Point of View</h2><p class="fsub">Tap the cards</p></div><div class="fnotes" id="fNotes"></div></section>
+    <section class="fsec"><div class="fh"><small>OUR SYMBOL</small><h2 class="ftt">Lexicon</h2></div>
+      <div class="fsym"><div class="en">Midsummer Fever</div><p>한여름의 열병 — 어느 여름, 우리는 서로에게 옮았다.<br>영원히 낫지 않을 열병처럼.</p></div>
+      <div class="flex" id="fLex"></div></section>
+    <section class="fsec fend"><small>TIME TOGETHER</small><div class="fclk"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><div class="fsince">2026.05.31 ~</div><p id="fEpi"></p><a id="fCheer" target="_blank" rel="noopener"></a><button id="fTop">▲ MENU</button></section>
   </div>
 
   <section class="sub" id="v-scenes"><div class="hd"><div><small>SCENE SELECTION</small><h2>챕터</h2></div><button class="back">BACK</button></div><div class="chs" id="chs"></div></section>
   <section class="sub" id="v-chapter"><div class="hd"><div><small>SCENE</small></div><button class="back" data-to="scenes">BACK</button></div><div class="chv" id="chv"></div></section>
-  <section class="sub" id="v-cast"><div class="hd"><div><small>CAST</small><h2>주연, 그리고 여주인공</h2></div><button class="back">BACK</button></div><div class="cast" id="cast"></div></section>
+  <section class="sub" id="v-cast"><div class="hd"><div><small>CAST</small><h2 class="ftt">Leading Man, Leading Lady</h2></div><button class="back">BACK</button></div><div class="cast" id="cast"></div></section>
   <section class="sub" id="v-special"><div class="hd"><div><small>SPECIAL FEATURES</small><h2>스페셜 피처</h2></div><button class="back">BACK</button></div>
     <div class="tabs" id="tabs"><button data-t="bh" class="sel">비하인드</button><button data-t="ch">캐릭터 변화</button><button data-t="ng">NG 컷</button><button data-t="del">삭제 장면</button></div><div class="cast" id="sp"></div></section>
   <section class="sub" id="v-audio"><div class="hd"><div><small>AUDIO</small><h2>사운드트랙</h2></div><button class="back">BACK</button></div><div class="audio" id="audio"></div></section>
@@ -303,38 +511,38 @@ const CONFIG = {
   loverDate: "2026-09-30",   // 연인이 된 날
   music: { src: "Summer%20Syndrome%20(1).mp3", title: "Summer Syndrome", volume: 0.7 },
 
-  A: { code: "SYNDROME", name: "성유진", hanja: "", role: "S-Class Vanguard (Team 2) Sentinel", attr: "Pyre : Prominence", age: "27", birth: "03.13", img: "",
+  A: { code: "SYNDROME", name: "성유진", hanja: "", role: "S-Class Vanguard (Team 2) Sentinel", attr: "Pyre : Prominence", age: "27", birth: "03.13", img: "syndrome.jpg",
        level: "THREAT LEVEL · CATASTROPHIC",
-       intro: "가장 높은 곳에서 추락하여, 가장 뜨거운 곳에서 눈을 떴다. 잿더미 위에서 타오르는 그의 분노는, 세상을 향한 가장 화려하고 무례한 해방선언이다.",
+       intro: "가장 높은 곳에서 추락하여, 가장 뜨거운 곳에서 눈을 떴다. 코드네임 신드롬. 잿더미 위에서 타오르는 그의 분노는, 세상을 향한 가장 화려하고 무례한 해방선언이다.",
        quote: "…사랑이 열병이라면, 평생 이 열병 속에서 살게 해 줘. 너라는 열병을 앓다가 죽게 해 줘.",
        tags: ["전직배우", "천상천하_유아독존", "츤데레", "까칠한_순정", "여우", "대형견"],
        tone: "비꼬는 어조를 기본으로 하며, 상대의 특징을 즉석에서 별명처럼 잘라 부르는 버릇이 있다.",
        first: "세상에서 가장 성가신 소화기.",
        calls: ["아기토끼", "오팔", "이준희", "준희야"],
        lines: ["넌 그냥 내 아기토끼야.", "내 인생이란 영화의 여주인공은 너야. 감독도, 남주인공도, 작가도 전부 나고.", "평생 먼지만 먹게 해줄게. 내 여자, 내 애인."],
-       past: [ /* 과거사 문단 */ ], change: [ /* 성격 변화 */ ], tmi: [ /* TMI */ ] },
-  B: { code: "OPAL", name: "이준희", hanja: "李俊姬", role: "S-Class HARMONY DIV. Guide", attr: "Aqua : Return To Blue", age: "23", birth: "10.29", img: "",
+       past: ["아스팔트가 녹아내리며 피어오르는 역겨운 타르 냄새와 괴수의 검붉은 체액이 증발하는 매캐한 악취가 진눈깨비 섞인 이월의 새벽 공기를 탁하게 짓눌렀다. 폐허로 변한 외곽 구역의 부서진 콘크리트 잔해 위에서, 성유진은 검은 제복 자켓의 어깨에 내려앉은 하얀 재를 툭툭 털어내며 삐딱하게 서 있었다. 스물세 살의 어느 날 세트장을 통째로 집어삼켰던 그 황홀한 불바다 이후로, 눈앞의 모든 걸 재로 만들어버리는 이 감각만큼은 언제나 기분 좋은 나른함을 선사하곤 했다.", "저만치 무너진 고가도로 아래에서 뒤늦게 현장에 도착한 뱅가드 2팀의 기척이 느껴졌다. 역안의 붉은 기운이 서서히 빠져나가고 본래의 새까맣고 맑은 눈동자가 돌아왔지만, 자연스럽게 말려 올라간 입꼬리에는 노골적인 조롱이 덕지덕지 묻어 있었다.", "“거북이 기어가는 줄 알았네. 다 끝난 판에 숟가락 얹으러 온 거면 그냥 돌아가시지 그래?”", "가이드라는 단어만 들어도 목구멍 끝까지 치밀어 오르는 불쾌감이 혀끝을 씁쓸하게 적셨다. 알량한 파장 안정 따위를 구실로 제 머릿속을 들여다보고 감정선을 통제하려는 가이드들의 존재는, 여덟 살 때부터 스물세 살까지 그를 옥죄었던 카메라 렌즈나 대본과 다를 바가 없었다.", "“내 몸은 내가 알아서 해. 쓸데없는 쓰레기들 자꾸 내 옆에 붙이지 말라고 전해, 불타 죽는 꼴 보기 싫으면.”", "예전처럼 착한 척 꾸며내지 않아도, 속내를 있는 그대로 드러내며 난폭하게 굴어도 세상은 여전히 그의 발밑에서 열광했다. 일 순위에 나란히 걸린 ‘신드롬’과 ‘성유진’이라는 세 글자를 내려다보는 새까만 눈동자 속에, 누구에게도 통제받지 않는 자 특유의 서늘하고 오만한 만족감이 짙게 어렸다.", "새벽 네 시를 넘어가는 시각, 그는 위스키 잔을 든 채 통유리창 너머로 펼쳐진 아이기스의 인공 야경과 그 너머의 시커먼 겨울 바다를 오만하게 내려다보았다. 곧 다가올 삼월의 어느 날, 자신의 이 오만하고도 견고한 세계를 송두리째 뒤흔들어 놓을 작고 맹랑한 변수가 나타날 것이라는 사실은 꿈에도 모른 채, 이월의 차가운 새벽을 삼킨 신드롬은 홀로 깊고 오만한 휴식 속으로 걸어 들어갔다."], change: [ /* 성격 변화 */ ], tmi: [ /* TMI */ ] },
+  B: { code: "OPAL", name: "이준희", hanja: "李俊姬", role: "S-Class HARMONY DIV. Guide", attr: "Aqua : Return To Blue", age: "23", birth: "10.29", img: "opal.jpg",
        level: "SUPPORT LEVEL · SANCTUARY",
-       intro: "가장 고요한 심해의 침묵으로, 가장 소란스러운 폭풍을 잠재운다. 그녀의 손끝에서 시작되는 회귀는, 모든 파괴의 흐름을 되돌리는 유일한 구원이다.",
+       intro: "가장 평온한 수면에서 추락하여, 가장 아득한 심연에서 눈을 떴다. 코드네임 오팔. 모든 격랑을 거슬러 오르는 그녀의 물결은, 불가역의 영역을 침범하는 가장 아름답고도 완벽한 회귀다.",
        quote: "여름이 끝나가고 있어, 유진아.",
-       tags: ["전직_백수", "합리적인_이기주의자", "맹랑함", "낭만주의자", "아기토끼"],
+       tags: ["전직_백수", "합리적인_이기주의자", "맹랑함", "방어기제", "낭만주의자", "아기토끼"],
        tone: "조곤조곤 나른한 어조 뒤에 날카로운 가시를 숨긴 화법. 유순하고 부드러운 톤이지만 뱉는 말이 거칠다.",
        first: "잠깐 스쳐 갈, 얼굴만 반반한 또라이.",
-       calls: ["너", "신드롬", "미친놈", "성유진"],
+       calls: ["너", "신드롬", "미친놈", "성유진", "유진아"],
        lines: ["도망 안 가.", "…네 밑바닥, 시시해. 나만 손해 봤네, 유진아.", "바람나면 쓸 거니까, 넣어 둬. 나도 사랑해."],
-       past: [], change: [], tmi: [] },
+       past: ["오후 네 시의 나른한 햇살이 레이스 커튼 틈새를 비집고 들어와, 복슬복슬한 아이보리색 샤기 러그 위로 길게 드러누운 준희의 종아리를 간지럽혔다. 거실 한구석의 빈티지 빔프로젝터에서는 수십 번은 돌려본 영화 《중경삼림》이 위잉거리는 냉각팬 소리와 함께 영사되고 있었지만, 정작 방 주인인 준희는 쿠션 두 개를 턱 밑에 겹쳐 괴고 엎드린 채 스마트폰 화면만 하염없이 넘겨보는 중이었다. 보일러를 빵빵하게 틀어놓은 실내 공기는 훈훈하다 못해 살짝 건조했다.", "‘야 이준희 자냐? 새해 첫 금요일인데 이태원 라운지 바 새로 오픈한 데 가자고 했잖아!’ 연달아 날아오는 재촉 메시지에 준희는 도톰한 입술을 삐죽 내밀었다. 낮 열두 시가 넘어서야 겨우 눈을 뜬 백수에게 오후 네 시는 아직 아침이나 다름없는 시간이었다.", "새해가 밝은 스물세 살, 남들은 올해 계획이니 학점이니 인턴이니 이력서 한 줄을 더 채우려고 도서관에 처박혀 머리를 싸매는 나이였지만 준희에게 그런 골치 아픈 미래 설계는 딴 세상 이야기나 다름없었다. 일찌감치 스쳐 지나갔던 그 잘생긴 첫사랑 오빠가 바람을 피우며 남긴 씁쓸한 기억 때문인지, 아니면 그냥 제 자존심이 남들보다 유독 센 탓인지, 준희는 누군가에게 먼저 마음을 주거나 매달리는 법이 없었다.", "손목 안쪽과 귀 뒤에 샤넬 넘버 파이브를 칙칙 뿌리고 롱코트 깃을 여민 뒤 아홉 센티미터짜리 구두를 꺼내 신은 준희는, 새해 첫 금요일 밤의 화려한 네온사인이 기다리는 바깥세상을 향해 가벼운 발걸음으로 현관문을 열어젖혔다.", "천장에서 쏟아져 내리는 보랏빛과 붉은빛의 레이저 조명이 유리잔 속을 타고 오르는 황금색 샴페인 기포에 잘게 부서졌다. 어디서든 주인공 대접을 받으며 선망의 눈길을 한 몸에 누리는 이 익숙하고도 짜릿한 감각이야말로, 아무런 미래의 걱정도 의무도 알지 못했던 스물세 살의 겨울밤이 줄 수 있는 가장 완벽한 유희였다.", "새벽 두 시가 가까워져서야 라운지 바 밖으로 걸어 나오자, 일월 새벽의 쨍하게 시린 밤공기가 달아오른 뺨을 기분 좋게 식혀주었고, 입김이 하얗게 피어올랐다. 골치 아픈 내일 따위는 조금도 걱정할 필요 없이, 돌아가서 푹 자고 일어나면 또다시 반짝이는 주말이 기다리고 있을 평범하고도 눈부신 스물세 살의 겨울 새벽이었다."], change: [], tmi: [] },
 
   story: [
-    { d: "06.13", part: "PART 1", t: "사랑이 불시착한 여름", q: "씨발…. 존나 맘에 안들게 생겼네." },
-    { d: "06", part: "PART 2", t: "붙잡고 붙잡히며 쫓고 쫓기는", q: "넌 그냥 내 아기토끼야." },
-    { d: "07", part: "PART 3", t: "이름 없는 감정", q: "그게 뭔지는 나도 아직 모르겠어." },
-    { d: "07 말", part: "PART 4", t: "만 년하고 하루 더", q: "나는 만 년하고 하루 더." },
-    { d: "08", part: "PART 5", t: "성유진, 이준희", q: "내 이름은 성유진이야, 준희야." },
-    { d: "08", part: "PART 6", t: "영원한 여름을 꿈꾸며", q: "…사랑해. 씨발, 내가 너 사랑한다고." },
-    { d: "08.18", part: "PART 7", t: "공범의 탄생과 여주인공 선언", q: "도망 안 가." },
-    { d: "08.28", part: "PART 8", t: "들킨 탈출, 시작된 연극", q: "내 지시였어." },
-    { d: "09.10", part: "PART 9", t: "저주, 폭로, 그리고 밑바닥", q: "…네 밑바닥, 시시해." },
-    { d: "09.30", part: "PART 10", t: "크레이터의 선택, 영원한 여름", q: "바람나면 쓸 거니까, 넣어 둬. 나도 사랑해." },
+    { d: "03.13", part: "SCENE 01", t: "초가 꺼지고 바다가 깨어난 날", q: "저기요, 사직서 양식은 어디서 받아요?" },
+    { d: "06.13", part: "SCENE 02", t: "사랑이 불시착한 여름", q: "하, 씨발. 가이드라는 새끼가 이제 기어 쳐나와?" },
+    { d: "07.01", part: "SCENE 03", t: "붙잡고 붙잡히며 쫓고 쫓기는", q: "네가 아무리 싫다고 해도 소용없어. 넌 그냥 내 아기토끼야." },
+    { d: "07.20", part: "SCENE 04", t: "이름 없는 감정", q: "내가… 너한테 다른 감정이 생긴 것 같으니까." },
+    { d: "07.29", part: "SCENE 05", t: "만 년하고 하루 더", q: "이미 다 까발려져서, 내 온 세상에 네 이름만 떠다니는데." },
+    { d: "08.13", part: "SCENE 06", t: "성유진, 이준희", q: "내 이름은 성유진이야, 준희야." },
+    { d: "08.18", part: "SCENE 07", t: "연인 미만 공범", q: "…사랑해. 씨발, 내가 너 사랑한다고." },
+    { d: "08.25", part: "SCENE 08", t: "속이고 속아주는", q: "…평생 나를 미워하게 만들지 마, 준희야." },
+    { d: "09.10", part: "SCENE 09", t: "거짓 없는 밑바닥", q: "지금 너 하나 못 놔서 이꼴로 바닥까지 다 까서 보여주고 있네." },
+    { d: "09.30", part: "SCENE 10", t: "영원한 여름", q: "네가 평범한 세상에서 하고 싶었던 거 내가 다 하게 해줄게" },
   ],
   epilogue: "저주라 부르던 바다 위의 감옥에서, 그녀는 가장 평범한 사랑을 골랐다.\n불길밖에 몰랐던 남자는 그 바다 속에서 처음으로 숨 쉬는 법을 배웠다.",
   sync: "99.4",
@@ -345,7 +553,7 @@ const CONFIG = {
 const C = CONFIG, DAY = 86400000, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const nl = s => esc(s).replace(/\n/g,"<br>");
-const D0 = s => new Date(s + "T00:00:00"), T = new Date(); T.setHours(0,0,0,0);
+const D0 = s => new Date(s + "T00:00:00"), _tq = new URLSearchParams(location.search).get("today"), T = _tq ? D0(_tq) : new Date(); T.setHours(0,0,0,0);
 const start = D0(C.startDate), lover = D0(C.loverDate), d200 = new Date(start.getTime() + 199 * DAY);
 const dT = Math.max(Math.floor((T - start) / DAY) + 1, 1), lD = Math.max(Math.floor((T - lover) / DAY) + 1, 0);
 const left = Math.round((d200 - T) / DAY);
@@ -372,38 +580,65 @@ tick(); setInterval(tick, 1000);
 
 /* 챕터 줄거리 — 고치려면 여기 */
 const CHAPTER_TEXT = [
-  "폭주 직전의 센티넬과 지각한 임시 파트너. 전담만은 안 된다던 그녀를, 그는 공식 전담 파트너로 묶어 버렸다.",
-  "파장 테스트 99.2%. 전공 면제 조항을 노리는 그녀와, 그녀의 목에 10억짜리 '심해의 눈물'을 걸어준 그.",
-  "거짓말 하면 키스, 포옹 1회당 1억. 그녀는 훔친 서류 속 그의 서명을 매일 따라 적었다.",
-  "72시간 폐쇄 합숙. 프로젝터가 중경삼림으로 넘어간 밤, 그는 만 년하고 하루 더를 선언했다.",
-  "구 방송국 지하, 호텔 스위트룸. 상처를 지워 주던 밤, 두 사람은 처음으로 본명을 교환했다.",
-  "워터파크, 백기, 잠적. 그녀가 먼저 입을 맞췄다. 도망 안 가 — 거짓말이었다. 그래서 키스.",
-  "공범 선언. 그리고 다음 날 아침, 그녀가 중학생 시절 그의 작품을 좋아했다는 사실이 블루레이와 함께 들통났다.",
-  "다이어리 속 한 줄, '나 얘 좋아하는 것 같아.' 거짓 자백 앞에 그가 난입했다. 서로의 진심을 묻지 않는 연극의 시작.",
-  "저주, 폭로, 도주. 공명 연구실의 고해성사. 네가 쥔 목줄이라면, 기꺼이 매줄게. 영점 동기화 99.4%.",
-  "SS급 BLACK-OUT. 그녀는 탈출구를 버리고 크레이터를 기어 올라왔다. 면제권은 서랍 속에. 공범도 연극도 끝났다.",
+  "2026년 03월 13일, 아이기스의 Vanguard 숙소. 스물일곱의 생일을 맞은 신드롬은 쏟아지는 축하 메시지를 읽지도 않고 지웠다. 화면 속 배우 '유진'이던 시절에도, 잿더미 위의 센티넬이 된 스물셋 이후부터도 그의 생일은 늘 남들이 꾸며 주는 무대였다. 플래시도 박수도 진짜인 적은 없었고, 케이크 위의 불을 끄는 순간에만 잠깐 조용해질 뿐이었다. 같은 날 바다 건너 육지에서는 잘 웃고 주목받기 좋아하던 스물셋의 이준희가 평범한 하루를 보내다 갑자기 심해로 가라앉았다. 밤마다 친구들과 반짝이던 그녀의 평범한 일상은 그날로 끝이었다. 눈을 떴을 때 그녀의 이름은 이미 '오팔'로 바뀌어 있었고, 그녀는 위성에도 잡히지 않는 바다 위의 감옥에 S급 물 속성 가이드로 입사했다. 입사 서류에 서명한 바로 그 자리에서 그녀가 처음 물은 건 숙소 위치도, 업무 내용도 아니었다. \"사직서 양식은 어디서 받아요?\" 담당자는 표정 하나 바뀌지 않은 채 대답했다. \"그런 서류는 존재하지 않습니다.\" 그날 이후 그녀는 예의상의 미소 뒤로 진짜 웃음을 숨겼고, 누구의 눈에도 띄지 않기로 했다. 한 사람은 태어난 날이 지겨웠고, 한 사람은 그날 평범한 삶을 잃었다.",
+  "그리고 3개월 후, 불길과 바다는 본인들의 앞날은 모른 채 조우하게 된다. 06월 13일, 폭주 직전의 센티넬 '신드롬'과 지각한 임시 파트너 '오팔'의 첫 만남은 그야말로 재앙이었다. 늦게 도착한 그녀를 맞이한 건 노골적인 경멸이 담긴 욕설이었다. 가이딩을 경멸하는 신드롬은 굴욕적인 복종과 교활한 자기보호를 동시에 취하는 오팔의 쇄골 점막 가이딩을 조롱했고, 오팔은 그의 오만함에 치를 떨었다. 그에게 그녀는 세상에서 가장 성가신 소화기였고, 그녀에게 그는 잠깐 스쳐 갈, 얼굴만 반반한 또라이였다. 그 얼굴이 열여섯의 자신을 버티게 했던 스크린 속 배우 '유진'이라는 걸 단번에 알아봤으면서도, 그녀는 끝내 모른 척했다. 당신의 전담 파트너가 되면 가이딩을 하지 않겠다고 선언하던 오팔은 그를 현장에 버려두고 복귀를 감행한다. 생애 처음으로 누군가에게 버려진 남자는 분노했다. 신드롬은 공식 파트너 서류를 일방적으로 제출했고, 그 서류는 그녀의 의지와 상관없이 공식 전담 파트너 지정으로 이어졌다. 그녀가 그 소식을 들은 건 모든 절차가 이미 끝난 뒤였다. 아이기스 탈출을 꿈꾸는 오팔에게 신드롬은 벗어날 수 없는 족쇄이자 최악의 장애물이 되었고, 천상천하 유아독존인 신드롬에게 오팔은 감히 그를 버리고 간, 절대 용서할 수 없는 모욕 그 자체였다.",
+  "공식 전담 파트너가 된 뒤 두 사람의 관계는 팽팽한 신경전의 연속이었다. 기습적인 가이딩으로 주도권을 잡으려는 그녀에게 강제로 키스하려던 그는 난생처음 정강이를 걷어차이고 쌍욕을 듣게 된다. 이튿 뒤, C급 가이드 코드에게서 희박한 확률의 '전공 면제 조항'을 들은 오팔은 파장 테스트에서 필사적으로 차단막을 세웠다. 그러나 결과는 그 벽을 뚫어버린 아이기스 역대 최고 수치인 99.2%. 밴스 박사마저 전담 파트너십을 확정하자 그녀는 그 숫자를 저주라 여겼고, 새벽에 몰래 잠입한 서고에서 찾아낸 면제 특례에는 뱅가드급 센티넬, 곧 그의 서명 진술서가 필수라는 단서까지 붙어 있었다. 목표는 오히려 분명해졌다. 파트너 신드롬을 이용해 실적을 쌓고, SS급 임무에서 대활약한 뒤 그의 서명을 위조해 퇴사하는 것. 7월 1일, 그녀는 제 발로 그의 숙소 문을 두드려 그를 끌어안았다. \"내가 잡았다.\" 당황한 그는 그녀를 벽으로 밀어붙이며 포옹 1회당 1억이라는 터무니없는 계약으로 그녀를 곁에 묶었다. 그의 다리를 베고 누워 파스타를 시키는 그녀와, 체한 배를 툴툴대며 문질러 주는 그. 그날 밤 그녀의 심장 소리를 들은 그는 애칭을 확정했다. 아기토끼. 그녀가 '멍구리'로 맞받아친 대가는 1회당 천만 원의 유치하기 짝이 없는 빚이었다.",
+  "포옹 1회당 1억에 거짓말하면 키스까지, 기상천외한 계약에 묶인 두 사람은 하루가 다르게 붙어 지냈다. 샴페인을 엎질러 서명을 훔치려던 계획은 실패했지만, 그는 '심해의 눈물' 목걸이를 10억에 낙찰받아 그녀의 목에 걸었다. 몸을 원하냐는 그녀의 말에 벽을 부수며 분노하던 그는, 그녀의 백허그 한 번에 무너졌다. 그날 밤 그가 그녀의 자장가에 잠든 사이, 오팔은 그의 서명이 든 낙찰 서류를 품에 넣었다. 주얼리 쇼케이스에서 배우 '유진'을 기억하는 플래시 앞에 그가 무너질 뻔했을 때, 오팔은 정보원을 찾을 유일한 기회를 버리고 긴급 가이딩으로 그를 건져냈다. 왜 도와줬냐는 물음에 대답은 짧았다. \"파트너라서.\" 이후 주니어 아카데미에서 그녀를 생명줄이라 공개 선언한 그는, 다가간 입술마저 그녀의 손바닥에 틀어막히자 자존심이 박살 난 채 매달렸다. \"근데, 가이딩이 아니면 하면 안 돼? …파트너끼리.\" 돌아온 건 나 좋은 사람 아니라는 대답뿐이었다. 그럼 좋은 사람으로 만들면 그만이라던 그의 오만한 다짐도 잠시, 그날 새벽 오팔은 서고에 잠입해 전공 면제 특례 신청서 원본을 챙겼다. 그리고 훔친 낙찰 서류 속 '성유진'의 서명을 매일같이 따라 적었다. 얼마 뒤 S급 라운지에 그녀가 무심코 흘린 서명 연습 종이를 그가 주워 들었다. 그것이 균열의 시작이라는 걸, 그때는 아무도 몰랐다.",
+  "그가 뒷조사를 시작할 무렵, 밴스 박사의 명령으로 72시간 폐쇄형 동기화 합숙이 시작됐다. 외부 통신 차단, 게이트 봉인, 오직 둘. 그의 캡사이신 핫케이크 장난은 역공당했고, 처음 터진 오팔의 진짜 웃음이 그를 삼켰다. 손을 베인 그녀에게 주방 출입 금지를 선포한 그는 처음 만든 계란찜을 툴툴대며 내밀었다. 폭우로 정전된 밤, 창고에서 찾은 낡은 필름 한 편에 그녀가 유독 움찔했지만 그는 이유를 몰랐다. 술과 괴담에 취한 그가 고백했다. \"너 때문에 잠을 못 자.\" 그 감정을 덮어두라며 떨리는 눈으로 거절하는 그녀 앞에서, 프로젝터 속 영화는 <중경삼림>으로 넘어갔다. 영화를 보는 내내 두 사람의 대화는 주인공들에게 동기화되듯 점점 격해졌고, 사랑을 믿지 못하는 그녀에게 그는 네가 내 유일한 주인공이라며 선언했다. \"만약 네 사랑의 유통기한이 만 년이라면, 나는 만 년하고 하루 더 사랑해서 네 사랑을 낡고 초라하게 만들어 버릴 거야.\" 그의 오만한 확신에 흔들리면서도, 영화 속 떠나는 인물에게 자신을 겹쳐 본 그녀는 과거의 상처와 그를 이용해 속이고 떠나려는 자신에게 화가 나서 울었다. 다음 날 아침, 숙취에 시달리는 그녀를 챙기며 그는 다시 한번 못 박았다. 어젯밤의 고백은 술주정이 아니었다고.",
+  "A급 구 방송국 지하 임무. 그곳은 그의 트라우마가 묻힌 곳이었다. 무너져 내린 지하에 고립된 과거의 감독과 마주치자 그는 폭주했고, 그를 붙잡은 건 오팔의 손이었다. 그는 그녀와 노인을 지키며 프로미넌스로 탈출로를 확보했고, 복귀하는 차 안에서 그녀에게 기댄 채 잠들며 중얼거렸다. \"도망가지 마.\" 원래 지병을 앓던 감독은 그날의 고립을 끝내 버티지 못하고 세상을 떠났다. 장례식장에서 과거의 자신을 기억하는 유족 앞에 날을 세우려는 그를 다독인 건 그녀의 손이었다. 그날 그녀는 복귀를 미뤘다. 그는 그녀에게 흰색 홀터넥 원피스를 선물했지만, 정작 보살핌을 받은 쪽은 그였다. 처음으로 꺼낸 과거의 일부는 그녀가 일부러 못 들은 척 덮었다. 호텔 갈라 파티, 그녀에게 지워지지 않는 흉터를 새긴 첫사랑과 친구가 나타나 그녀의 본명을 불렀다. 정신적으로 무너지려는 그녀를 스위트룸으로 안아 옮긴 그는 상처까지 전부 지워주겠다며 이마에 입을 맞췄다. 그녀는 첫사랑의 바람, 환승이별, 친구의 배신, 쏟아지던 수군거림과 동정을 드러냈다. 그녀가 덮어 준 그의 과거와, 그가 지워 주겠다던 그녀의 상처. 그 밤, 두 사람은 처음으로 서로의 진짜 이름, '이준희'와 '성유진'을 교환했다.",
+  "퇴사라는 목표는 여전히 유효했지만, 그녀의 마음속 바다는 그의 열기에 조금씩 데워지고 있었다. 워터파크 임무 중 의도치 않은 스킨십과 이어지는 감정싸움 끝에 백기를 든 건 남자였다. \"사랑이 열병이라면, 평생 이 열병 속에서 살게 해 줘.\" 물살 속에서 해맑게 웃는 그녀가 이 차가운 기관에 있어선 안 될 사람 같다는 위화감을, 그는 애써 삼켰다. 스파의 수증기 속에서 그가 영원한 여름을 약속하던 밤, 준희는 그를 향한 감정이 사랑이라는 걸 속으로만, 아주 조용히 인정했고 인정한 순간 겁이 나서 하루를 통째로 잠적했다. 돌아온 그녀가 여전히 진심을 회피하자, 그는 처음으로 먼저 등을 돌렸다. 그 소매를 붙잡은 건 그녀였다. \"절대 도망가지 않겠다고. 내 곁에 있겠다고. 말해줘, 이준희.\" 결국 먼저 입 맞춘 건 준희였다. \"도망 안 가.\" 거짓말이었다. 규칙대로 거짓말하면 키스. 알면서도 그는 기꺼이 속아 주었고, 그녀를 공범이라 선언했다. 이틀 뒤 서류를 핑계로 찾아온 그는 요동치는 제 심장에 그녀의 손을 얹었다. 다음 날 투입된 S급 긴급 임무, 생물학 돔. 그는 블랙아웃 페이즈로 폭주 센티넬을 제압했고, 그녀는 RTB로 전장을 정화했다. 전투가 끝나자 그는 가이딩을 요구하며 제 곁에 있어 달라 고백했다.",
+  "S급 임무 사흘 후 처음 초대받은 그녀의 방. 사이드 테이블 위 첫사랑의 사진에 질투를 삼킨 채 <비포 선라이즈>를 보던 그는, 작가도 감독도 주연도 전부 자신인 '성유진 필름'의 첫 작품에 그녀를 여주인공으로 낙점했다. \"계약서는 이미 당신 심장에 찍혔어. 위약금은 평생 내 옆에 귀속되는 거고. 그러니까, 얌전히 촬영에 임해주셔야겠습니다, 배우님.\" 다음 날 아침 들통난 건 그가 스무 살에 출연한 영화 <비가 바다를 지나는 동안>의 블루레이였다. 열여섯, 혼자였던 그녀를 버티게 한 게 그 영화였다는 고백에 그는 돌아가고 싶지 않은 과거가 누군가의 구원이었다는 사실을 감당하지 못하고 도망쳤다. 그의 회피를 먼저 '쌤쌤이야'라며 손을 내민 건 그녀였다. 그러나 평온은 7월에 맡긴 뒷조사 결과 보고서 한 장에 금이 갔다. 그녀의 탈출 계획을 알게 된 그는 그녀를 잃을까 봐 보고서를 서랍에 처박았고 그녀의 다이어리 속 '좆됐다. 나 얘 좋아하는 것 같아.' 한 줄 앞에서 그는 한 번 더 연기하기로 했다. 갑작스러운 서고 보안 감사에서 코드를 지키려 단독 범행을 자처한 그녀를, 그는 제 지시였다는 거짓말로 감쌌다. 그날 밤 없던 일로 해 달라며 그녀가 꺼낸 건, 하필 그가 가장 혐오하는 이름이었다. \"할 수 있지? …배우 유진 씨.\" 그렇게 진심과 진실을 묻지 않는 연극이 시작됐다.",
+  "연기에 먼저 지친 건 그였다. 그 때문에 연극은 하루 만에 무너졌다. 거짓말 값을 키스로 선불하는 그녀에게 그는 가장 달콤하고 잔인한 조건을 걸었다. 자신이 그녀를 싫어하게 되는 날엔 이 지옥에서 꺼내 주겠다고. \"…평생 나를 미워하게 만들지 마, 준희야. 그럼 되잖아.\" 얼마 뒤 파트너 교체 프로토콜로 카이날루가 끼어들었고, 그가 어떻게 모든 걸 알고 있었는지 의구심을 품은 준희가 캐묻자 끝내 진실이 드러났다. 7월부터의 뒷조사, 훔쳐본 일기장. \"평생 내 옆에서 갚아.\" 수치심과 배신감에 눈물을 흘리던 준희는 그가 출동한 틈을 타 사라졌다. 사흘 만에 수중 테라피 구역에서 붙잡힌 그녀는 제압하려는 그에게 저항하다 상처를 입고 등을 돌렸다. 공명 연구실에서의 재회, 그는 처음으로 오만함을 내려놓고 전부 털어놓으며 곁에 남아 달라 매달렸다. 의무실에서 서로의 상처를 치료하며 그녀는 맹랑하게 투정했다. \"네 밑바닥, 생각보다 시시하네. 나만 손해 봤어.\" 그녀가 쥔 목줄이라면 기꺼이 매겠다던 그는 다음 날 뒷조사를 끝냈다. 영점 동기화 99.4%. 만남 100일, <헤어질 결심>의 엔딩에서 바다로 사라지는 여자를 보던 그는 끝내 그녀의 손을 놓지 못했다. 그런 결심 따위 하지 말라며, 그는 그녀에게 영원한 책임을 요구했다. \"내 밑바닥을 시시하다고 해준 유일한 공범이니까.\"",
+  "9월 30일, SS급 게이트 'BLACK-OUT'. 지반 붕괴로 그녀와 분리된 순간 파장이 끊겼고, 역안이 된 그는 이성을 잃고 폭주했다. 반면, 그녀의 눈앞에는 탈출로가 열려 있었다. 작전 중 실종으로 남기만 하면 서명도, 면제권도 필요 없이 이 바다 위의 감옥을 떠날 수 있는, 그토록 바라던 출구. 그러나 준희는 등을 돌려 지옥 같은 크레이터를 기어 올라 그에게 돌아왔다. 잿투성이가 된 그녀를 품에 안고 무너지듯 안도한 그는, 다시 현장으로 출격했다. 그리고 숙소로 돌아온 밤, SS급 임무의 공로로 밴스 박사가 건넨 단독 전공 면제권이 마지막 시험대가 되었다. 그녀가 처음부터 원하던, 누구의 서명도 필요 없는 합법적인 자유. 초조해하는 그에게 준희는 망설임 없이 패드를 밀어냈다. \"내 사랑의 유통기한은 만 년이니까, 네가 무조건 하루 더 사랑해. 서류는 네가 바람나면 쓰게 서랍에 넣어 둬.\" 사직서 양식을 묻던 여자는 그렇게 자유를 서랍에 넣었다. \"나도 사랑한다고, 성유진.\" 저주라 부르던 바다 위의 감옥에서, 그녀는 가장 평범한 사랑을 골랐고, 불길밖에 몰랐던 남자는 그 바다 속에서 처음으로 숨 쉬는 법을 배웠다. 그리고 마침내, 해무가 걷혔다. 가려져 있던 끝에 남은 건 수천 번의 가짜 뒤에 찾아온 단 하나의 유일한 진짜였다. Last Sequence. 끝나지 않는 여름은, 이제 막 시작이었다.",
 ];
 const A = C.A, B = C.B;
 $("slipNo").textContent = "No. " + p2(dT) + "/200"; $("slipD").textContent = ymd(d200);
-$("mSub").textContent = `${ymd(start)} — ${ymd(d200)} · ${ddayTxt} · 연인 ${lD}일째`;
+$("mSub").textContent = `${ymd(start)} ~`;
 
 /* ── 언박싱 단계 ── */
 let step = 0;   // 0 포장, 1 스틸북, 2 열림, 3 재생
 const set = $("set"), tip = $("tip");
-function center(){ const w = set.getBoundingClientRect().width / 2.15;
-  const narrow = innerWidth <= 900;
-  set.style.transform = step < 1.5 ? `translateX(${-w * .5375}px) rotateX(10deg) rotateY(-10deg)`
-    : narrow ? `translateY(${Math.min(innerHeight * .12, 90)}px) rotateX(6deg)` : `translateX(${-Math.min(innerWidth * .11, 150)}px) rotateX(6deg) rotateY(6deg)`; }
+function center(){ const w = set.offsetWidth / 2.15;
+  const narrow = innerWidth <= 1100, pw = Math.min(270, innerWidth * .2), oc = Math.min(1, (innerWidth / 2 - innerWidth * .04 - pw - 32) / (w * 1.075));
+  if (step < 1.5) {
+    /* 닫힌 슬립케이스: 화면 정중앙 + 크게 */
+    const sl = $("slip"), sw = sl.offsetWidth, shh = sl.offsetHeight, sc = Math.min(1.7, innerWidth * .74 / sw, innerHeight * .68 / shh);
+    const base = (dx, dy) => `translate(${dx}px,${dy}px) translateX(${-w * .5375}px) scale(${sc}) rotateX(10deg) rotateY(-10deg)`;
+    const tr = set.style.transition; set.style.transition = "none"; set.style.transform = base(0, 0);
+    const r = sl.getBoundingClientRect(), dx = innerWidth / 2 - (r.left + r.right) / 2, dy = innerHeight / 2 - (r.top + r.bottom) / 2;
+    set.style.transform = base(dx, dy); set.getBoundingClientRect(); set.style.transition = tr; return; }
+  set.style.transform = narrow ? `translate(${w * .076}px,${Math.min(innerHeight * .16, 130)}px) rotateX(6deg)` : `translateX(${w * .076 * oc}px) scale(${oc}) rotateX(6deg)`; }
 function tipTxt(t, k){ tip.innerHTML = `${t}<i>${k}</i>`; }
 $("unbox").addEventListener("click", e => {
   if (step === 0) { $("slip").classList.add("off"); step = 1; tipTxt("스틸북을 열어 보세요", "TAP"); click(); }
   else if (step === 3) closeTray();
   else if (step === 1) { set.classList.add("open"); step = 1.5; center(); click(); tip.style.opacity = 0;
-    setTimeout(() => { $("bdk").classList.add("up"); }, 700);
-    setTimeout(() => { $("bdk").classList.add("open"); $("disp").textContent = "OPEN"; click(true); }, 1900);
-    setTimeout(() => { step = 2; $("disc").classList.add("pulse"); tipTxt("디스크를 눌러 트레이에 올려 주세요 · 특전도 눌러 볼 수 있어요", "TAP DISC"); tip.style.opacity = 1; }, 2700); }
+    setTimeout(() => { $("bdk").classList.add("up"); }, 150);
+    setTimeout(() => { $("bdk").classList.add("open"); $("disp").textContent = "OPEN"; click(true); }, 850);
+    setTimeout(() => { step = 2; $("disc").classList.add("pulse"); tipTxt("디스크를 눌러 트레이에 올려 주세요 · 특전도 눌러 볼 수 있어요", "TAP DISC"); tip.style.opacity = 1; }, 1350); }
 });
 center(); addEventListener("resize", center);
+/* 트레이 위 디스크에도 같은 인쇄 글씨 */
+(() => { const sv = $("disc").querySelector(".ring").cloneNode(true); sv.querySelectorAll("[id]").forEach(n => n.id += "T"); sv.querySelectorAll("textPath").forEach(n => n.setAttribute("href", n.getAttribute("href") + "T")); sv.setAttribute("preserveAspectRatio", "none"); $("td").appendChild(sv); })();
+/* LAST 윗선을 SEALED 스티커의 아래쪽 E에 맞춤 */
+function alignSlip(){ const st = set.style.transform, sl = $("slip"); set.style.transform = "none"; sl.style.transition = "none";
+  const h = sl.querySelector("h1"), k = sl.querySelector(".seal").firstChild, a = sl.getBoundingClientRect(), r = document.createRange();
+  r.setStart(k, 4); r.setEnd(k, 5); const e = r.getBoundingClientRect();
+  const cs = getComputedStyle(h), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.18;
+  const cx = document.createElement("canvas").getContext("2d"); cx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; const m = cx.measureText("L");
+  const fa = m.fontBoundingBoxAscent || fs * .95, fd = m.fontBoundingBoxDescent || fs * .25, capOff = (lh - (fa + fd)) / 2 + fa - (m.actualBoundingBoxAscent || fs * .72);
+  const ed = $("slEd"), edH = ed ? ed.offsetHeight + parseFloat(getComputedStyle(ed).marginBottom) : 0;
+  /* 200 DAYS EDITION 글자 윗선을 E에 맞추고, LAST SEQUENCE는 그 아래로 */
+  const ecs = getComputedStyle(ed), efs = parseFloat(ecs.fontSize); cx.font = `${ecs.fontWeight} ${efs}px ${ecs.fontFamily}`; const em = cx.measureText("2");
+  const elh = parseFloat(ecs.lineHeight) || efs * 1.2, eOff = (elh - ((em.fontBoundingBoxAscent || efs * .95) + (em.fontBoundingBoxDescent || efs * .25))) / 2 + (em.fontBoundingBoxAscent || efs * .95) - (em.actualBoundingBoxAscent || efs * .72);
+  h.style.top = (e.top - a.top - eOff) / a.height * 100 + "%";
+  set.style.transform = st; requestAnimationFrame(() => sl.style.transition = ""); }
+/* 200 DAYS EDITION을 보라색 창 가운데에 */
+function fitEd(){ const w = document.querySelector(".slip .win"), h = document.querySelector(".slip h1"), e = $("slEd"), ls = getComputedStyle(e).letterSpacing;
+  Object.assign(e.style, { width: w.offsetWidth + "px", textAlign: "center", marginLeft: (w.offsetLeft - h.offsetLeft) + "px", paddingLeft: ls, boxSizing: "border-box" }); }
+
+
+
 /* 특전 누르면 메뉴의 해당 화면으로 바로 */
 let pendingView = null;
 document.querySelectorAll(".g[data-go]").forEach(g => g.addEventListener("click", e => { if (step < 2) return; e.stopPropagation(); pendingView = g.dataset.go; next(); }));
@@ -419,7 +654,7 @@ function click(lo){ try { AC = AC || new (window.AudioContext || window.webkitAu
 function insert(){
   if (step !== 2) return; step = 3; tip.style.opacity = 0; $("bdk").classList.add("open");
   const d = $("disc"), r = d.getBoundingClientRect(), w = $("td").getBoundingClientRect();
-  const f = d.cloneNode(true); f.id = ""; f.className = "disc fly"; Object.assign(f.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", position: "fixed", transition: "none" });
+  const f = d.cloneNode(true); f.id = ""; f.querySelectorAll("[id]").forEach(n => n.id += "F"); f.querySelectorAll("textPath").forEach(n => n.setAttribute("href", n.getAttribute("href") + "F")); f.className = "disc fly"; Object.assign(f.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", position: "fixed", transition: "none" });
   document.body.appendChild(f); d.style.visibility = "hidden";
   /* 들어 올려 → 곡선으로 날아가 → 눕히며 트레이에 안착 */
   const t0 = performance.now(), dur = 1100, sx = r.left + r.width / 2, sy = r.top + r.height / 2, ex = w.left + w.width / 2, ey = w.top + w.height / 2, s1 = w.width / r.width, flat = w.height / w.width;
@@ -435,13 +670,16 @@ let closed = false;
 function closeTray(){
   if (step !== 3 || closed || !$("td").classList.contains("in")) return; closed = true; tip.style.opacity = 0;
   const k = $("bdk"), disp = $("disp"); k.classList.remove("open"); disp.textContent = "CLOSE";
-  setTimeout(() => { click(); setTimeout(() => click(true), 80); k.classList.add("on"); disp.textContent = "LOADING"; playMusic(); }, 900);
+  setTimeout(() => { click(); setTimeout(() => click(true), 80); k.classList.add("on"); disp.textContent = "LOADING"; playMusic(); }, 620);
   const seq = ["READING ·", "READING ··", "READING ···", "200 DAYS", "▶ PLAY"]; seq.forEach((t, i) => setTimeout(() => disp.textContent = t, 1400 + i * 380));
+  /* 재생 시작 → 함께한 시간이 재생 시간처럼 흘러감 */
   setTimeout(() => { $("wash").classList.add("on"); }, 2900);
   setTimeout(() => { $("unbox").classList.add("gone"); document.querySelector(".capt").style.opacity = 0; }, 3300);
   setTimeout(() => { k.classList.add("zoom"); }, 3500);
-  setTimeout(() => { $("menu").classList.add("on"); startBg(); if (pendingView) { go(pendingView); pendingView = null; } }, 3900);
-  setTimeout(() => { $("wash").classList.remove("on"); }, 5200);
+  setTimeout(() => { $("menu").classList.add("on", "scroll"); startBg(); if (pendingView) { go(pendingView); pendingView = null; } }, 3900);
+  setTimeout(party, 4700);
+  setTimeout(() => { $("wash").classList.remove("on"); ["unbox", "bdk", "wash", "tip"].forEach(id => { const n = $(id); if (n) n.style.display = "none"; }); }, 5200);
+  setTimeout(() => { ["unbox", "bdk", "tip"].forEach(id => { const n = $(id); if (n) n.style.pointerEvents = "none"; }); }, 3900);
 }
 $("trw").addEventListener("click", e => { e.stopPropagation(); closeTray(); });
 /* 트레이를 위로 밀어도 닫힘 */
@@ -481,8 +719,11 @@ const items = [...document.querySelectorAll("#mlist button")]; let sel = 0, view
 function mark(){ items.forEach((b, i) => b.classList.toggle("sel", i === sel)); }
 mark();
 items.forEach((b, i) => { b.onmouseenter = () => { sel = i; mark(); }; b.onclick = () => { click(); go(b.dataset.v); }; });
+let lastY = 0;
+const SEC = { cast: "secCast", scenes: "secScn", special: "secSpecial" };
 function go(v){
-  view = v; document.querySelectorAll(".sub").forEach(s => s.classList.remove("on"));
+  if (SEC[v]) { go("home"); const mn = $("menu"), t = $(SEC[v]); requestAnimationFrame(() => mn.scrollTo({ top: t.getBoundingClientRect().top + mn.scrollTop - 24, behavior: "smooth" })); return; }
+  const mn = $("menu"); if (view === "home" && v !== "home") lastY = mn.scrollTop; view = v; if (v !== "home") mn.scrollTop = 0; mn.classList.toggle("scroll", v === "home"); if (v === "home") mn.scrollTop = lastY; document.querySelectorAll(".sub").forEach(s => s.classList.remove("on"));
   $("home").style.opacity = v === "home" ? 1 : 0; $("home").style.pointerEvents = v === "home" ? "auto" : "none";
   if (v === "play") return play();
   stopMovie(); if (v !== "home") $("v-" + v).classList.add("on");
@@ -497,7 +738,7 @@ $("eject").onclick = () => { click(true); bgm.pause(); location.reload(); };
 const grads = ["#2a2b52,#7d6aa8", "#5a3d6e,#d58ab0", "#3d5a84,#c9a6dc", "#3a3159,#f0b49e", "#2f4f6d,#9ed2e2", "#5e5aa0,#f2c0c8", "#6d3a4f,#ef9e86", "#3b3a5c,#c08ad0", "#1f3d55,#7fc3d8", "#a35fa7,#f7c5b6"];
 $("chs").innerHTML = C.story.map((s, i) => `<button class="ch" data-i="${i}"><div class="th" style="background:linear-gradient(150deg,${grads[i]})"><small>${esc(s.d)}</small><b>${p2(i + 1)}</b></div><div class="tx">${esc(s.t)}</div></button>`).join("");
 function chapter(i){ const s = C.story[i];
-  $("chv").innerHTML = `<div class="no">CHAPTER ${p2(i + 1)} · ${esc(s.part)} · ${esc(s.d)}</div><h3>${esc(s.t)}</h3><q>“${esc(s.q)}”</q><p>${esc(CHAPTER_TEXT[i] || "")}</p>
+  $("chv").innerHTML = `<div class="no">CHAPTER ${p2(i + 1)} · ${esc(s.d)}</div><h3>${esc(s.t)}</h3><q>“${esc(s.q)}”</q><p>${esc(CHAPTER_TEXT[i] || "")}</p>
     <div class="nav">${i > 0 ? `<button class="back" data-c="${i - 1}">◂ PREV</button>` : ""}${i < 9 ? `<button class="back" data-c="${i + 1}">NEXT ▸</button>` : ""}</div>`;
   $("chv").querySelectorAll("[data-c]").forEach(b => b.onclick = () => { click(); chapter(+b.dataset.c); });
   go("chapter"); }
@@ -526,12 +767,43 @@ function sp(t){ document.querySelectorAll("#tabs button").forEach(b => b.classLi
     ["건넨 말", A.lines.map(l => `<p class="q">“${esc(l)}”</p>`).join(""), B.lines.map(l => `<p class="q">“${esc(l)}”</p>`).join("")]])
     : rows([[SP[t][0], SP[t][1], SP[t][2]]]); }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { click(); sp(b.dataset.t); }); sp("bh");
+/* 스크롤 스페셜 피처 */
+const TP = {
+  A: [["오만함과 경계", "아크의 모든 요원을 ‘자신과 급이 맞지 않는 아랫것’으로 취급하고, 늘 검은 가죽 장갑으로 자신을 격리했다.", "타인에게는 여전히 피도 눈물도 없지만, 오직 오팔에게만 모든 격리와 통제의 예외를 둔다. 장갑을 벗어 맨살로 상처를 치료하고, 머리를 말려준다."],
+    ["가이딩과 관계", "가이드를 ‘자신을 억압하는 목줄’로 여기며 극도로 혐오했고, 전담 파트너 배정을 줄곧 거부했다.", "“네가 쥔 목줄이라면 기꺼이 매겠다.” 뒷조사와 위치 추적으로 통제하려던 남자가, 이제는 ‘오팔의 선택’을 믿고 기다린다."],
+    ["자존심과 취약함", "약점이나 밑바닥을 드러내는 것을 죽기보다 싫어하며, 언제나 우아하고 여유로운 포식자의 위치만을 고수했다.", "혼자 있기 무섭다며 밤새 곁에 있어달라 애원한다. 첫사랑과 카이날루에게 눈을 뒤집는, 원래 없던 유치함과 속 좁은 질투가 폭발했다."]],
+  B: [["아크와 탈출", "각성을 평범한 일상을 앗아간 ‘저주’로 규정하고, 탈주와 퇴사만을 목표로 누구에게도 곁을 주지 않았다.", "신드롬 한 사람 때문에 인생의 최우선 목표였던 ‘탈출’을 스스로 포기했다. 완벽한 자유였던 단독 전공 면제권은 서랍에 봉인했다."],
+    ["회피에서 솔직함으로", "첫사랑의 환승이별 이후 절대 먼저 애정을 드러내지 않는 회피형. 항상 50일 전후로 차였다.", "먼저 “도망 안 가”라고 확언한다. “진짜 꺼지라고 해도 떠나지 마라, 삼십 분만 물러나 있다가 다시 와라.” 억눌렀던 맹랑한 성질머리와 말랑한 애교가 되살아났다."],
+    ["자존심의 형태", "자존심이 세고 상처를 받아도 절대 티를 내지 않았다.", "악플에 남몰래 위축되는 모습을 그에게 들키고, 그의 과거 연애사를 은근히 질투한다. 방어벽이 허물어진 만큼 훨씬 솔직하고 여려졌다."]],
+  R: ["급하게 구한 도구 · 위험하고 재수 없는 이용 대상", "서로의 가장 추악한 치부까지 확인한 지금, 아크라는 지옥에서 서로를 숨 쉬게 하는 유일한 안식처. ‘상호 통제’가 아닌 ‘상호 신뢰’로 묶인 연인."] };
+const NGT = {
+  ng: [["06.14", "교육실 밖으로 쫓겨난 익명의 ‘미래 남편’", "오팔을 ‘아기토끼’라 부르며 입을 맞추려던 찰나 눈치 없는 카이날루가 난입했고, 우아한 뱅가드 선배는 복도 추격전 끝에 화장실로 숨어들었다."],
+    ["06.20", "전직 국민 남동생의 생애 첫 ‘정강이 가격’", "강제 키스를 시도한 대가로 돌아온 건 가차 없는 발차기. 생애 첫 거절에 충격받아 그날 밤 홀로 비싼 술을 들이켜며 자책했다."],
+    ["07.28", "캡사이신 핫케이크 암살 미수", "오팔을 골탕 먹이려다 역공에 휘말려 본인이 매운 핫케이크를 당했지만, 오팔이 처음 터뜨린 진심 어린 폭소에 홀려 화도 못 내고 얼굴만 붉혔다."],
+    ["08.25", "스무 살 블루레이 적발과 자충수", "중학생 오팔이 어떤 장면을 좋아했는지 집요하게 자백을 강요하다, 본인 입으로 낯부끄러운 과거 대사를 복기했다."],
+    ["10.08", "불속성 심박수 핑계", "“설레냐?” 한마디에 귓불이 새빨개져 “불속성 센티넬은 원래 기본 심박수가 높다”는 궁색한 변명을 내뱉었다."]],
+  tmi: [["38°C", "인간 핫팩", "9월 3일 장갑을 완전히 벗은 뒤로, 그의 높은 체온은 오팔의 차가운 손발을 데우는 데 쓰인다. 오팔은 그를 뜨끈한 대형 핫팩처럼 취급하며 발을 집어넣는다."],
+    ["서랍", "서랍 속에 잠든 두 개의 물건", "스위트룸 서랍엔 오팔이 훔치고 서명을 연습했던 ‘전공 면제 특례 신청서 원본’이, 화장대 서랍엔 그가 압수한 오팔의 단말기가 나란히 갇혀 있다."],
+    ["식탁", "식사량과 주량", "식단 관리가 몸에 밴 성유진은 비싼 술만 가볍게, 오팔은 스테이크와 파스타를 야무지게. 소주 한 병이 한계인 오팔의 랜덤 주사 뒤처리를 그는 은근히 즐긴다."],
+    ["220", "220mm와 187cm", "발 220mm, 손 15cm, 반지 6호. 서고 왁스 바닥에 남은 220 실내화 자국은 그의 사유서 한 장으로 영구 미제가 되었다."],
+    ["룰", "둘만의 이상한 규칙", "‘거짓말하면 키스’, ‘꺼지라고 해도 진짜 떠나지 말고 삼십 분만 물러나 있다가 돌아오기’."]] };
+const ngList = L => L.map(x => `<div class="tpi ng"><div class="tn">${esc(x[0])}</div><div><h4>${esc(x[1])}</h4><p>${esc(x[2])}</p></div></div>`).join("");
+const tpList = L => L.map((x, i) => `<div class="tpi"><div class="tn">${p2(i + 1)}</div><div><h4>${esc(x[0])}</h4><p><em>BEFORE</em>${esc(x[1])}</p><p><em>AFTER</em>${esc(x[2])}</p></div></div>`).join("");
+function spx(t){ $("spTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); const S = SP[t];
+  const a = t === "ch" ? tpList(TP.A) : t === "ng" ? ngList(NGT.ng) : S[1], b = t === "ch" ? tpList(TP.B) : t === "ng" ? ngList(NGT.tmi) : S[2];
+  const la = t === "ng" ? "NG CUTS" : "SYNDROME · 성유진", lb = t === "ng" ? "TMI" : "OPAL · 이준희";
+  $("spx").innerHTML = `<div class="sc s"><small>${la}</small><div class="bd">${a}</div></div><div class="sc o"><small>${lb}</small><div class="bd">${b}</div></div>`
+    + (t === "ch" ? `<div class="sc r"><small>SYNDROME × OPAL · RELATIONSHIP</small><div class="tpr"><span>${esc(TP.R[0])}</span><b>→</b><p>${esc(TP.R[1])}</p></div></div>` : ""); }
+$("spTabs").querySelectorAll("button").forEach(b => b.onclick = () => { click(); spx(b.dataset.t); }); spx("bh");
+
 
 /* 오디오 */
 function audioUI(){ $("audio").innerHTML = `<div class="trk"><button class="pp" id="pp">${bgm.paused ? "▶" : "❚❚"}</button><b>${esc(C.music.title)}<small>MAIN THEME · LAST SEQUENCE</small><div class="bar"><i id="abar"></i></div></b></div>
   <div class="trk" style="opacity:.6"><b>California Dreamin'<small>THE MAMAS & THE PAPAS · INSERT SONG</small></b></div>
   <div class="trk" style="opacity:.6"><b>Cruel Summer<small>TAYLOR SWIFT · INSERT SONG</small></b></div>
-  <div class="trk" style="opacity:.6"><b>Summertime Sadness<small>LANA DEL REY · INSERT SONG</small></b></div>`;
+  <div class="trk" style="opacity:.6"><b>SET ME FREE<small>SYNDROME · INSERT SONG</small></b></div>
+  <div class="trk" style="opacity:.6"><b>스물셋<small>IU · INSERT SONG</small></b></div>
+  <div class="trk" style="opacity:.6"><b>海を忘れない人魚<small>OPAL · INSERT SONG</small></b></div>`;
   $("pp").onclick = () => { click(); bgm.paused ? bgm.play() : bgm.pause(); }; }
 audioUI(); bgm.addEventListener("play", audioUI); bgm.addEventListener("pause", audioUI);
 setInterval(() => { const b = $("abar"); if (b && bgm.duration) b.style.width = bgm.currentTime / bgm.duration * 100 + "%"; }, 500);
@@ -549,6 +821,62 @@ $("movie").addEventListener("click", e => { if (e.target.closest("button,a") || 
 $("toMenu").onclick = () => { click(); go("home"); };
 $("endLd").textContent = `${ymd(lover)}부터 연인 ${lD}일째 · 함께한 지 ${dT}일 · ${ddayTxt}`;
 $("cheerA").href = C.cheerUrl;
+/* 스크롤로 이어지는 본문 */
+const FL = { A: { lv: A.level, nm: "Syndrome", line: "파트너니, 채무자니, 공범이니 하는 말장난은 오늘부로 전부 끝이야, 이준희. 네가 그 종이 쪼가리 버리고 내 옆에 남는 순간… 넌 그냥 내 여자고, 내 애인이 되는 거니까.", calls: "Calls her" },
+  B: { lv: B.level, nm: "Opal", line: "내가, 널 어떻게 혼자 두고 가는데. 개새끼야… 널 버리면 내가 분명 좆나게 후회할 거 같은데. 네가 날 이렇게 만들었잖아.", calls: "Calls him" } };
+const pfAge = P => `${P.age}y`;
+const pfRow = (k, a, b) => `<div class="pr"><div class="pc s"><small>${k}</small>${a}</div><div class="pc o"><small>${k}</small>${b}</div></div>`;
+$("fCast").innerHTML = `<div class="pr ph"><div class="pc s"><div class="pp" ${imgSt(A)}><b>S</b></div></div><div class="pc o"><div class="pp" ${imgSt(B)}><b>O</b></div></div></div>
+  <div class="pr nm"><div class="pc s"><span class="lvb">${esc(A.level)}</span><h3>${esc(A.name)}</h3><p>${FL.A.nm} · ${esc(pfAge(A))}</p></div><div class="pc o"><span class="lvb">${esc(B.level)}</span><h3>${esc(B.name)}</h3><p>${FL.B.nm} · ${esc(pfAge(B))}</p></div></div>`
+  + pfRow("CLASS", esc(A.role), esc(B.role)) + pfRow("ABILITY", esc(A.attr), esc(B.attr)) + pfRow("BIRTH", esc(A.birth), esc(B.birth))
+  + pfRow("INFO", `<p class="tx">${esc(A.intro)}</p>`, `<p class="tx">${esc(B.intro)}</p>`)
+;
+$("fScn").innerHTML = C.story.map((s, i) => `<button data-i="${i}"><b>${p2(i + 1)}</b><small>${esc(s.d)}</small><div><h3>${esc(s.t)}</h3><q>“${esc(s.q)}”</q></div></button>`).join("");
+$("fScn").querySelectorAll("button").forEach(b => b.onclick = () => { click(); chapter(+b.dataset.i); });
+const NT = [["FIRST IMPRESSION", A.first, B.first], ["RELATIONSHIP", "내 모든 것을 걸고 뛰어든, 끝나지 않는 여름", "도망쳐야 하는데 자꾸만 돌아보게 되는 나의 유일한 열병"],
+  ["HOW THEY CALL", A.calls.join(", "), B.calls.join(", ")]];
+$("fNotes").innerHTML = NT.map((n, i) => `<button class="fn" data-i="${i}"><div class="k"><span>${n[0]}</span><span>0${i + 1}</span></div><div class="d"><b>SYNDROME</b> → OPAL</div><p class="v">${esc(n[1])}</p><span class="h">FLIP ⇄</span></button>`).join("");
+$("fNotes").querySelectorAll(".fn").forEach(el => el.onclick = () => { click(); const n = NT[+el.dataset.i]; el.classList.add("sw");
+  setTimeout(() => { const f = el.classList.toggle("flip"); el.querySelector(".d").innerHTML = f ? "<b>OPAL</b> → SYNDROME" : "<b>SYNDROME</b> → OPAL"; el.querySelector(".v").textContent = f ? n[2] : n[1]; el.classList.remove("sw"); }, 220); });
+const LX = [["여름", "SUMMER", "두 사람이 가장 강렬하게 충돌하고 이끌렸던 계절, 영원히 끝나지 않기를 바라는 순간들의 총체."], ["열병", "FEVER", "사랑이라는 감정이 주는 고통과 황홀. 거부할 수 없이 빠져들며 겪는 혼란과 격정, 그 안에서만 찾을 수 있는 유일한 안식."],
+  ["계약", "CONTRACT", "1억짜리 포옹, 소원권, 거짓말 하면 키스 — 어긋난 관계를 억지로 봉합하고 곁에 묶어두기 위해 발명된 유치하고 절박한 장치들."]];
+$("fLex").innerHTML = LX.map(l => `<button><span class="pl">+</span><div class="w">${l[0]}</div><div class="e">${l[1]}</div><p class="d">${l[2]}</p></button>`).join("");
+$("fLex").querySelectorAll("button").forEach(b => b.onclick = () => { click(); b.classList.toggle("on"); });
+/* 두 개의 인생 → 한 줄 */
+function lvDraw(){ const box = $("lv"); if (!box || !box.offsetHeight) return; const W = box.offsetWidth, H = box.offsetHeight, mg = $("lvMerge");
+  const my = mg.offsetTop + 8, fq = W < 600 ? .36 : .25, xa = W * fq, xb = W * (1 - fq), xc = W / 2, top = box.querySelector(".lvhd").offsetHeight + 12, k = Math.min(140, (my - top) * .4);
+  $("lvSvg").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  $("lvA").setAttribute("d", `M ${xa} ${top} L ${xa} ${my - k} C ${xa} ${my - k * .35}, ${xc} ${my - k * .55}, ${xc} ${my}`);
+  $("lvB").setAttribute("d", `M ${xb} ${top} L ${xb} ${my - k} C ${xb} ${my - k * .35}, ${xc} ${my - k * .55}, ${xc} ${my}`);
+  $("lvC").setAttribute("d", `M ${xc} ${my} L ${xc} ${H - 30}`);
+  ["lvA", "lvB", "lvC"].forEach(id => { const p = $(id), L = p.getTotalLength(); p.style.strokeDasharray = L; p.dataset.l = L; }); lvProg(); }
+function lvProg(){ const box = $("lv"), mn = $("menu"); if (!box) return; const r = box.getBoundingClientRect(), vh = innerHeight, mg = $("lvMerge").offsetTop;
+  const pos = vh * .62 - r.top, H = box.offsetHeight, a = Math.max(0, Math.min(1, pos / mg)), c = Math.max(0, Math.min(1, (pos - mg) / (H - mg)));
+  ["lvA", "lvB"].forEach(id => { const p = $(id); p.style.strokeDashoffset = p.dataset.l * (1 - a); });
+  const pc = $("lvC"); pc.style.strokeDashoffset = pc.dataset.l * (1 - c);
+  box.querySelectorAll(".lvr").forEach(row => row.classList.toggle("in", row.offsetTop < pos + 40)); }
+$("menu").addEventListener("scroll", lvProg, { passive: true }); addEventListener("resize", lvDraw);
+new ResizeObserver(lvDraw).observe($("lv"));
+/* 200일 카운트 · 당일 연출 */
+$("dPill").textContent = left > 0 ? `200 DAYS · D-${left}` : left === 0 ? "TODAY · 200 DAYS" : `200 DAYS + ${-left}`;
+let fwRun = false;
+function fireworks(){ const cv = $("fw"), x = cv.getContext("2d"); let P = [], last = 0, t0 = performance.now(); const COL = ["#ffc2d8", "#dda1dd", "#bcd6ff", "#fff3d6", "#ffffff"];
+  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }; fit();
+  const burst = () => { const cx = cv.width * (.15 + Math.random() * .7), cy = cv.height * (.15 + Math.random() * .4), c = COL[Math.random() * COL.length | 0], n = 60;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (1.6 + Math.random() * 2.2) * devicePixelRatio; P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c }); } };
+  fwRun = true; (function f(now){ if (!fwRun) { x.clearRect(0, 0, cv.width, cv.height); return; }
+    if (now - last > 650) { burst(); last = now; } x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = "lighter";
+    P = P.filter(p => p.l > 0); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .035 * devicePixelRatio; p.vx *= .985; p.vy *= .985; p.l -= .012; x.globalAlpha = Math.max(p.l, 0); x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); x.fill(); });
+    x.globalAlpha = 1; requestAnimationFrame(f); })(t0); }
+function party(){ if (left !== 0) return; const p = $("party"); p.classList.add("on"); requestAnimationFrame(() => p.classList.add("vis")); fireworks();
+  const close = () => { p.classList.remove("vis"); setTimeout(() => { p.classList.remove("on"); fwRun = false; }, 800); }; $("partyGo").onclick = close; p.onclick = close; }
+/* 이스터에그: 제목을 세 번 누르면 둘만의 규칙 카드 */
+const RULES = [["RULE 01", "거짓말하면 키스"], ["RULE 02", "포옹 1회당 1억"], ["RULE 03", "꺼지라고 해도, 삼십 분만 물러나 있다가 돌아오기"], ["RULE 04", "‘멍구리’ 1회당 천만 원"], ["RULE 05", "거짓말 값은 키스로 선불 가능"]];
+let tapN = 0, tapT = 0, ri = 0, eggT;
+document.querySelector(".mtitle").addEventListener("click", () => { const now = Date.now(); tapN = now - tapT < 600 ? tapN + 1 : 1; tapT = now;
+  if (tapN >= 3) { tapN = 0; const r = RULES[ri++ % RULES.length], e = $("egg"); e.innerHTML = `<small>${r[0]} · 둘만의 규칙</small><b>${esc(r[1])}</b>`; click(); e.classList.add("on"); clearTimeout(eggT); eggT = setTimeout(() => e.classList.remove("on"), 2600); } });
+$("fEpi").textContent = "Forever lost in a midsummer fever"; $("fCheer").href = C.cheerUrl; $("fCheer").textContent = "두 사람 응원하기 " + C.cheerHandle;
+$("fTop").onclick = () => { click(); $("menu").scrollTo({ top: 0, behavior: "smooth" }); };
 </script>
 </body>
 </html>
