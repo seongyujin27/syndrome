@@ -44,19 +44,19 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .goods{position:absolute;inset:0}
 .g{position:absolute;box-shadow:0 10px 20px -12px rgba(40,30,50,.55);transition:transform .5s cubic-bezier(.3,.7,.2,1);cursor:pointer}
 .g:hover{transform:var(--t) translateY(-6px) !important}
-.g.booklet{left:4%;top:2%;width:46%;aspect-ratio:3/4;background:linear-gradient(160deg,#2a2b52,#6b5b98 55%,#e5a9bf);border-radius:2px;--t:rotate(-3deg);transform:var(--t);color:#fff;padding:12px}
-.g.booklet small{font-family:var(--mono);font-size:calc(var(--w) * .026);letter-spacing:.2em;opacity:.9}
-.g.booklet b{display:block;margin-top:6px;font-weight:300;font-size:calc(var(--w) * .052);line-height:1.3}
+.g.booklet{left:4%;top:2%;width:46%;aspect-ratio:3/4;background:linear-gradient(transparent 55%,rgba(20,24,60,.75)),url('ls_beach.jpg') center/cover,#2a2b52;border:4px solid #fff;border-radius:2px;--t:rotate(-3deg);transform:var(--t);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end}
+.g.booklet small{font-family:var(--mono);font-size:calc(var(--w) * .024);letter-spacing:.2em;color:#fff;opacity:.9;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.g.booklet b{display:block;margin-top:2px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:calc(var(--w) * .06);line-height:1.1}
 .g.pcA,.g.pcB{width:34%;aspect-ratio:2/3;border-radius:2px;border:5px solid #fff;background-size:cover;background-position:center top}
-.g.pcA{right:4%;top:0;--t:rotate(6deg);transform:var(--t);background-image:linear-gradient(170deg,#fff0ea,#f0bba9 50%,#d9644c)}
-.g.pcB{right:14%;top:36%;--t:rotate(-5deg);transform:var(--t);background-image:linear-gradient(170deg,#ecf6fb,#a3cfe1 50%,#2f87a8)}
+.g.pcA{right:4%;top:0;--t:rotate(6deg);transform:var(--t);background-image:url('ls_kiss.jpg'),linear-gradient(170deg,#fff0ea,#f0bba9 50%,#d9644c)}
+.g.pcB{right:14%;top:36%;--t:rotate(-5deg);transform:var(--t);background-image:url('ls_snow.jpg'),linear-gradient(170deg,#ecf6fb,#a3cfe1 50%,#2f87a8)}
 .g.pcA:after,.g.pcB:after{position:absolute;left:6px;bottom:6px;font-family:var(--mono);font-size:calc(var(--w) * .024);letter-spacing:.16em;color:#fff}
-.g.pcA:after{content:"SYNDROME"}.g.pcB:after{content:"OPAL"}
-.g.film{left:4%;bottom:4%;width:56%;height:13%;background:#2a2530;border-radius:2px;--t:rotate(2deg);transform:var(--t);display:flex;gap:4%;padding:4% 5%}
-.g.film i{flex:1;background:linear-gradient(150deg,#f3c4b4,#c4a6dc 60%,#9fd0e4);border-radius:1px}
+.g.pcA:after{content:"POSTCARD 01";text-shadow:0 1px 4px rgba(0,0,0,.5)}.g.pcB:after{content:"POSTCARD 02";color:#3a4f7a!important}
+.g.film{left:2%;bottom:6%;width:54%;z-index:2;height:13%;background:#2a2530;border-radius:2px;--t:rotate(2deg);transform:var(--t);display:flex;gap:4%;padding:4% 5%}
+.g.film i{flex:1;background:linear-gradient(150deg,#f3c4b4,#c4a6dc 60%,#9fd0e4) center/cover;background-size:cover;background-position:center;border-radius:1px}
 .g.film:before,.g.film:after{content:"";position:absolute;left:3%;right:3%;height:8%;background:repeating-linear-gradient(90deg,#fff 0 4%,transparent 4% 9%);opacity:.7}
 .g.film:before{top:4%}.g.film:after{bottom:4%}
-.g.stub{left:46%;top:66%;width:48%;padding:8px 10px;background:#f6efe2;border-radius:2px;--t:rotate(-12deg);transform:var(--t);font-family:var(--mono);font-size:calc(var(--w) * .026);color:#6b5a48;line-height:1.5;border-left:2px dashed #cdbca2}
+.g.stub{left:58%;top:74%;width:40%;z-index:3;padding:8px 10px;background:#f6efe2;border-radius:2px;--t:rotate(-12deg);transform:var(--t);font-family:var(--mono);font-size:calc(var(--w) * .026);color:#6b5a48;line-height:1.5;border-left:2px dashed #cdbca2}
 .g.stub b{display:block;font-family:var(--sans);font-weight:600;font-size:calc(var(--w) * .036);color:#4a3d30;letter-spacing:0}
 /* 앞표지 · 슬립케이스 */
 .cover{position:absolute;left:calc(var(--w) * 1.075);top:0;width:var(--w);height:100%;transform-origin:calc(var(--w) * -.075) 50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.4,.1,.2,1);z-index:10}
@@ -413,10 +413,10 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
       <div class="f" id="coverF"><div class="rain"></div><div class="st">Blu-ray · ORIGINAL RELEASE 2019</div>
         <div class="t"><small>성유진 주연</small><h2>비가 바다를<br>지나는 동안</h2><div class="rm">REMASTERED 2026</div><p>그리고, 그 바다가 기억하던 단 한 사람</p></div></div>
       <div class="b"><small>LINER NOTE</small><h3>“중학생 이준희의 최애작”</h3><div class="goods" id="goods">
-      <div class="g booklet" data-go="cast"><small>BOOKLET</small><b>주연, 그리고<br>여주인공</b></div>
+      <div class="g booklet" data-go="cast"><small>BOOKLET</small><b>Last Sequence</b></div>
       <div class="g pcA" data-go="cast"></div>
       <div class="g pcB" data-go="cast"></div>
-      <div class="g film" data-go="scenes"><i></i><i></i><i></i><i></i></div>
+      <div class="g film" data-go="scenes"><i style="background-image:url('ls_film1.jpg')"></i><i style="background-image:url('ls_film2.jpg')"></i><i style="background-image:url('ls_film3.jpg')"></i></div>
       <div class="g stub" id="stub"><b>〈비가 바다를 지나는 동안〉</b>중학생 이준희 · 관람<br>— 몰래 끼워 둠</div>
     </div></div>
     </div>
