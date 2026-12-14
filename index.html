@@ -53,6 +53,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .g.pcA:after,.g.pcB:after{position:absolute;left:6px;bottom:6px;font-family:var(--mono);font-size:calc(var(--w) * .024);letter-spacing:.16em;color:#fff}
 .g.pcA:after{content:"POSTCARD 01";text-shadow:0 1px 4px rgba(0,0,0,.5)}.g.pcB:after{content:"POSTCARD 02";color:#3a4f7a!important}
 .g.film{left:2%;bottom:6%;width:54%;z-index:2;height:13%;background:#2a2530;border-radius:2px;--t:rotate(2deg);transform:var(--t);display:flex;gap:4%;padding:4% 5%}
+.g.film i:nth-child(1){background-position:78% 22%!important}.g.film i:nth-child(2){background-position:58% 40%!important}.g.film i:nth-child(3){background-position:50% 22%!important}
 .g.film i{flex:1;background:linear-gradient(150deg,#f3c4b4,#c4a6dc 60%,#9fd0e4) center/cover;background-size:cover;background-position:center;border-radius:1px}
 .g.film:before,.g.film:after{content:"";position:absolute;left:3%;right:3%;height:8%;background:repeating-linear-gradient(90deg,#fff 0 4%,transparent 4% 9%);opacity:.7}
 .g.film:before{top:4%}.g.film:after{bottom:4%}
@@ -230,6 +231,34 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #egg.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #egg small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;opacity:.7;margin-bottom:6px}
 #egg b{font-size:17px;font-weight:600}
+#gview{position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;background:rgba(40,32,70,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .4s;color:#fff}
+#gview.on{display:block}#gview.vis{opacity:1}
+#gview .gin{max-width:980px;margin:0 auto;padding:7vh 6vw 8vh;text-align:center}
+#gview .gx{position:fixed;right:22px;top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#fff;padding:8px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(40,32,70,.4)}
+#gview small{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;opacity:.8}
+#gview h3{margin-top:8px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(36px,5vw,60px)}
+#gview .gg{margin-top:4vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;align-items:end}
+#gview figure img{width:100%;display:block;border:6px solid #fff;border-radius:3px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+#gview figure:nth-child(2) img{transform:rotate(2deg)}#gview figure:nth-child(3) img{transform:rotate(-2deg)}
+#gview figcaption{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;opacity:.8}
+#gview .gfilm{margin-top:6vh;display:flex;gap:14px;padding:26px 18px;background:#1d1828;border-radius:4px;
+  background-image:radial-gradient(circle,rgba(255,255,255,.8) 0 3.5px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.8) 0 3.5px,transparent 4px);background-size:24px 24px;background-position:8px -5px,8px calc(100% + 5px);background-repeat:repeat-x}
+#gview .gfilm img{flex:1;min-width:0;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+#gview .gcap{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;opacity:.8}
+#gview .gstub{display:inline-block;margin-top:5vh;padding:14px 20px;background:#f6efe2;color:#6b5a48;border-left:3px dashed #cdbca2;border-radius:2px;font-family:var(--mono);font-size:12px;line-height:1.7;transform:rotate(-3deg);text-align:left}
+#gview .gstub b{display:block;font-family:var(--sans);font-size:15px}
+.mline{position:relative;margin:10vh -6vw 0;background:#120e1c;color:#fff;text-align:center}
+.mline .lb{height:clamp(28px,6vh,60px);background:#000}
+.mline .mc{padding:clamp(48px,11vh,120px) 8vw;background:radial-gradient(ellipse at 50% 60%,rgba(120,90,170,.45),transparent 70%)}
+.mline small{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;opacity:.6}
+.mline .ko{margin-top:26px;font-family:var(--serif);font-size:clamp(22px,3vw,38px);line-height:1.65;font-weight:500;opacity:0;transform:translateY(14px);transition:1.4s cubic-bezier(.2,.7,.2,1)}
+.mline .en{margin-top:22px;font-size:clamp(12px,1.2vw,14px);letter-spacing:.04em;opacity:0;transition:opacity 1.4s .8s;font-style:italic;color:#f3e7b8}
+.mline span{display:block;margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;opacity:0;transition:opacity 1.4s 1.4s}
+.mline.in .ko{opacity:1;transform:none}.mline.in .en{opacity:.85}.mline.in span{opacity:.7}
+.fsig{margin-top:56px;display:flex;justify-content:center;align-items:baseline;gap:.25em;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(44px,8vw,104px);line-height:1}
+.fsig b{font-weight:500;background:linear-gradient(100deg,#fff 15%,#ffc6de 45%,#c9dcff 70%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+.fsig i{font-size:.6em;opacity:.8}
+.fsig2{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;opacity:.7}
 .fsub{margin-top:10px;font-size:12.5px;opacity:.7}
 .fcast{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fcast:after{content:"×";position:absolute;left:50%;top:92px;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#6d4d8a;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px -8px rgba(40,30,80,.5)}
@@ -373,12 +402,12 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .endcard .row a,.endcard .row button{font-size:13px;padding:11px 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none}
 .endcard .row button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .endcard .fin{margin-top:4vh;font-family:var(--mono);font-size:11px;letter-spacing:.5em}
+#bdk{--pw:min(300px,78vw);right:auto;left:50%;top:7vh;transform:translate(-50%,-180%)}
+#bdk.up{transform:translate(-50%,0)}
+#bdk.zoom{transform:translate(-50%,0) scale(3)}
+#wash{background:radial-gradient(ellipse at 50% 15%,rgba(150,175,235,.3),rgba(221,161,221,.18) 30%,rgba(221,161,221,0) 60%)}
 @media(max-width:1100px){
   .set{--w:min(44vw,34vh)}
-  #bdk{--pw:min(300px,78vw);right:auto;left:50%;top:9vh;transform:translate(-50%,-180%)}
-  #bdk.up{transform:translate(-50%,0)}
-  #bdk.zoom{transform:translate(-50%,0) scale(3)}
-  #wash{background:radial-gradient(ellipse at 50% 15%,rgba(150,175,235,.3),rgba(221,161,221,.18) 30%,rgba(221,161,221,0) 60%)}
 }
 @media(max-width:760px){
   .cover .b p{display:none}
@@ -387,6 +416,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .mclock .mc{font-size:clamp(34px,11vw,56px)}
   .mlist{bottom:15vh}
   .chs{grid-template-columns:1fr 1fr}
+  #gview .gg{grid-template-columns:1fr 1fr}#gview .gg .gb{grid-column:1/-1}#gview .gfilm{flex-direction:column;padding:18px 26px;background-image:radial-gradient(circle,rgba(255,255,255,.8) 0 3.5px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.8) 0 3.5px,transparent 4px);background-size:24px 24px;background-position:-5px 8px,calc(100% + 5px) 8px;background-repeat:repeat-y}.fsig2{letter-spacing:.14em;font-size:9px}
   .tpi{grid-template-columns:34px 1fr;gap:10px}.tpi .tn{font-size:24px}.tpi.ng{grid-template-columns:52px 1fr}.tpi em{display:block;width:auto;margin-bottom:2px}
   .spx{grid-template-columns:1fr}.spx .sc.s{border-right:0;border-bottom:1px solid rgba(255,255,255,.24)}.spx .sc{padding:20px 22px;min-height:140px}.spx .bd{font-size:14px}
   .pf{grid-template-columns:1fr;background:none;border:0;gap:0}.pf .pc.s{order:1}.pf .pc.o{order:2}.pf .pc{border-right:0!important;padding:14px 22px;font-size:14px}
@@ -412,7 +442,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div class="cover" id="cover">
       <div class="f" id="coverF"><div class="rain"></div><div class="st">Blu-ray · ORIGINAL RELEASE 2019</div>
         <div class="t"><small>성유진 주연</small><h2>비가 바다를<br>지나는 동안</h2><div class="rm">REMASTERED 2026</div><p>그리고, 그 바다가 기억하던 단 한 사람</p></div></div>
-      <div class="b"><small>LINER NOTE</small><h3>“중학생 이준희의 최애작”</h3><div class="goods" id="goods">
+      <div class="b"><small>LINER NOTE</small><h3>“오팔이 되기 전, 중학생 이준희가 좋아하던 영화”</h3><div class="goods" id="goods">
       <div class="g booklet" data-go="cast"><small>BOOKLET</small><b>Last Sequence</b></div>
       <div class="g pcA" data-go="cast"></div>
       <div class="g pcB" data-go="cast"></div>
@@ -432,6 +462,11 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div id="wash"></div>
 <div id="party"><canvas id="fw"></canvas><div class="pin"><small>TODAY</small><h2>200 Days</h2><p>2026.05.31 — 2026.12.16</p><em>Forever lost in a midsummer fever</em><button id="partyGo">TAP TO CONTINUE</button></div></div>
 <div id="egg"></div>
+<div id="gview"><div class="gin"><button class="gx">✕ CLOSE</button><small>LIMITED BONUS · 비가 바다를 지나는 동안</small><h3>Special Goods</h3>
+  <div class="gg"><figure class="gb"><img src="ls_beach.jpg" alt=""><figcaption>BOOKLET · Last Sequence</figcaption></figure>
+  <figure><img src="ls_kiss.jpg" alt=""><figcaption>POSTCARD 01</figcaption></figure><figure><img src="ls_snow.jpg" alt=""><figcaption>POSTCARD 02</figcaption></figure></div>
+  <div class="gfilm"><img src="ls_film1.jpg" alt=""><img src="ls_film2.jpg" alt=""><img src="ls_film3.jpg" alt=""></div><p class="gcap">FILM REEL · 2019 ORIGINAL STILLS</p>
+  <div class="gstub"><b>〈비가 바다를 지나는 동안〉</b>중학생 이준희 · 관람<br>— 몰래 끼워 둠</div></div></div>
 <div id="bdk"><div class="top"></div><div class="trw" id="trw"><div class="tray2"><div class="td" id="td"></div></div></div><div class="front"><div class="slot"></div><span class="led"></span><div class="disp" id="disp">HELLO</div><div class="logo">Blu-ray</div><div class="btns"><i></i><i></i><i></i></div></div><div class="ph">PUSH ↑ CLOSE</div></div>
 <div class="tip" id="tip"><i style="margin:0">TAP</i></div>
 
@@ -446,9 +481,9 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
       <button data-v="cast"><i></i>CAST</button>
       <button data-v="scenes"><i></i>SCENE SELECTION</button>
       <button data-v="special"><i></i>SPECIAL FEATURES</button>
-      <button data-v="audio"><i></i>AUDIO</button>
+      <button data-v="audio"><i></i>SOUNDTRACK</button>
     </nav>
-    <div class="mfoot"><span>↑↓ SELECT · ENTER</span><span class="scr">SCROLL ↓</span><button id="eject">⏏ EJECT</button></div>
+    <div class="mfoot"><span></span><span class="scr">SCROLL ↓</span><button id="eject">⏏ EJECT</button></div>
   </div>
   <div id="flow">
     <section class="fsec" id="lives"><div class="fh"><small>CAST · TWO LIVES</small><h2 class="ftt">Two Sequences</h2></div>
@@ -456,11 +491,11 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
         <div class="lvhd"><div><b>SYNDROME</b><span>성유진</span></div><div><b>OPAL</b><span>이준희</span></div></div>
         <div class="lvr"><div class="l"><small>2007 · 8세</small><p>아역배우 ‘유진’ 데뷔</p></div><div class="m"></div><div class="r"></div></div>
         <div class="lvr"><div class="l"><small>2014 · 15세</small><p>‘국민 남동생’</p></div><div class="m"></div><div class="r"></div></div>
-        <div class="lvr" data-y="2019"><div class="l"><small>2019 · 20세</small><p>‘청춘 스타’, &lt;비가 바다를 지나는 동안&gt; 개봉</p></div><div class="m"><i class="scr">스크린 너머로</i></div><div class="r"><small>2019 · 16세</small><p>혼자가 된 그녀를 위로한 &lt;비가 바다를 지나는 동안&gt; 영화.</p></div></div>
+        <div class="lvr" data-y="2019"><div class="l"><small>2019 · 20세</small><p>‘청춘 스타’, &lt;비가 바다를 지나는 동안&gt; 개봉</p></div><div class="m"><i class="scr">스크린 너머로</i></div><div class="r"><small>2019 · 16세</small><p>혼자가 된 그녀를 위로한 것은<br>영화 &lt;비가 바다를 지나는 동안&gt;</p></div></div>
         <div class="lvr"><div class="l"><small>2021 · 22세</small><p>‘유진 신드롬’</p></div><div class="m"></div><div class="r"></div></div>
-        <div class="lvr"><div class="l"><small>2022 · 23세</small><p>각성의 순간은 찬란했다. 코드네임 ‘신드롬’ 탄생</p></div><div class="m"></div><div class="r"><small>2022 · 19세</small><p>10대의 끝자락을 달리던 소녀</p></div></div>
-        <div class="lvr"><div class="l"><small>AEGIS</small><p>S-Class Vanguard (Team 2) Sentinel</p></div><div class="m"></div><div class="r"><small>BUT…</small><p>첫사랑과 친구들이 남긴 지워지지 않는 흉터</p></div></div>
-        <div class="lvr"><div class="l"><small>2026.03.13 · 27세</small><p>스물일곱의 생일. 화려하지만 지루했다.</p></div><div class="m"></div><div class="r"><small>2026.03.13 · 23세</small><p>스물 셋의 두번째 생일, 코드네임 ‘오팔’ 탄생.</p></div></div>
+        <div class="lvr"><div class="l"><small>2022 · 23세</small><p>각성의 순간은 찬란했다.<br>코드네임 ‘신드롬’ 탄생</p></div><div class="m"></div><div class="r"><small>2022 · 19세</small><p>10대의 끝자락을 달리던 소녀</p></div></div>
+        <div class="lvr"><div class="l"><small>AEGIS</small><p>S-Class Vanguard (Team 2) Sentinel</p></div><div class="m"></div><div class="r"><small>BUT…</small><p>첫사랑과 친구들이 남긴<br>지워지지 않는 흉터</p></div></div>
+        <div class="lvr"><div class="l"><small>2026.03.13 · 27세</small><p>스물일곱의 생일. 화려하지만 지루했다.</p></div><div class="m"></div><div class="r"><small>2026.03.13 · 23세</small><p>스물 셋의 두번째 생일,<br>코드네임 ‘오팔’ 탄생</p></div></div>
         <div class="lvr mg" id="lvMerge"><div class="c"><small>2026.06.13</small><h3>폭주 직전의 센티넬 · 지각한 임시 파트너</h3><p>불길과 바다의 비합리적인 끌림의 시작이었다.</p></div></div>
         <div class="lvr one"><div class="c"><small>07.01 · 99.2%</small><p>“내가 잡았다.”</p></div></div>
         <div class="lvr one"><div class="c"><small>08.13 · 진짜 이름</small><p>'이준희'와 '성유진'을 처음으로 교환한 밤.</p></div></div>
@@ -477,7 +512,10 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
     <section class="fsec"><div class="fh"><small>OUR SYMBOL</small><h2 class="ftt">Lexicon</h2></div>
       <div class="fsym"><div class="en">Midsummer Fever</div><p>한여름의 열병 — 어느 여름, 우리는 서로에게 옮았다.<br>영원히 낫지 않을 열병처럼.</p></div>
       <div class="flex" id="fLex"></div></section>
-    <section class="fsec fend"><small>TIME TOGETHER</small><div class="fclk"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><div class="fsince">2026.05.31 ~</div><p id="fEpi"></p><a id="fCheer" target="_blank" rel="noopener"></a><button id="fTop">▲ MENU</button></section>
+    <section class="mline" id="mline"><div class="lb"></div><div class="mc"><small>SCENE 05 · 만 년하고 하루 더</small>
+      <p class="ko">“만약 네 사랑의 유통기한이 만 년이라면,<br>나는 만 년하고 하루 더 사랑해서<br>네 사랑을 낡고 초라하게 만들어 버릴 거야.”</p>
+      <p class="en">If your love expires in ten thousand years, I will love you ten thousand years and a day.</p><span>— 성유진</span></div><div class="lb"></div></section>
+    <section class="fsec fend"><small>TIME TOGETHER</small><div class="fclk"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><div class="fsince">2026.05.31 ~</div><p id="fEpi"></p><a id="fCheer" target="_blank" rel="noopener"></a><div class="fsig"><b>Syndrome</b><i>&amp;</i><b>Opal</b></div><div class="fsig2">LAST SEQUENCE · SINCE 2026.05.31 · 200 DAYS EDITION</div><button id="fTop">▲ MENU</button></section>
   </div>
 
   <section class="sub" id="v-scenes"><div class="hd"><div><small>SCENE SELECTION</small><h2>챕터</h2></div><button class="back">BACK</button></div><div class="chs" id="chs"></div></section>
@@ -485,7 +523,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   <section class="sub" id="v-cast"><div class="hd"><div><small>CAST</small><h2 class="ftt">Leading Man, Leading Lady</h2></div><button class="back">BACK</button></div><div class="cast" id="cast"></div></section>
   <section class="sub" id="v-special"><div class="hd"><div><small>SPECIAL FEATURES</small><h2>스페셜 피처</h2></div><button class="back">BACK</button></div>
     <div class="tabs" id="tabs"><button data-t="bh" class="sel">비하인드</button><button data-t="ch">캐릭터 변화</button><button data-t="ng">NG 컷</button><button data-t="del">삭제 장면</button></div><div class="cast" id="sp"></div></section>
-  <section class="sub" id="v-audio"><div class="hd"><div><small>AUDIO</small><h2>사운드트랙</h2></div><button class="back">BACK</button></div><div class="audio" id="audio"></div></section>
+  <section class="sub" id="v-audio"><div class="hd"><div><small>SOUNDTRACK</small><h2 class="ftt" style="font-size:clamp(34px,4vw,52px)!important">Original Soundtrack</h2></div><button class="back">BACK</button></div><div class="audio" id="audio"></div></section>
 
   <section class="movie" id="movie">
     <div class="subt" id="subt"><small id="sN"></small><h3 id="sT"></h3><q id="sQ"></q></div>
@@ -607,15 +645,18 @@ function center(){ const w = set.offsetWidth / 2.15;
     const tr = set.style.transition; set.style.transition = "none"; set.style.transform = base(0, 0);
     const r = sl.getBoundingClientRect(), dx = innerWidth / 2 - (r.left + r.right) / 2, dy = innerHeight / 2 - (r.top + r.bottom) / 2;
     set.style.transform = base(dx, dy); set.getBoundingClientRect(); set.style.transition = tr; return; }
-  set.style.transform = narrow ? `translate(${w * .076}px,${Math.min(innerHeight * .16, 130)}px) rotateX(6deg)` : `translateX(${w * .076 * oc}px) scale(${oc}) rotateX(6deg)`; }
-function tipTxt(t, k){ tip.innerHTML = `${t}<i>${k}</i>`; }
+  /* 플레이어는 가운데 위, 펼친 스틸북은 그 아래 가운데 */
+  const dpw = Math.min(300, innerWidth * .78), dTop = innerHeight * .07, dBot = dTop + dpw * .3 * .67 + dpw * .5 + 34, setH = set.offsetHeight;
+  const sc = Math.min(1, (innerHeight - dBot - 54) / setH, innerWidth * .94 / (w * 2.15)), ty = dBot + setH * sc / 2 - innerHeight / 2;
+  set.style.transform = `translate(${w * .076 * sc}px,${ty}px) scale(${sc}) rotateX(6deg)`; }
+function tipTxt(t, k){ tip.innerHTML = k ? `${t}<i>${k}</i>` : t; }
 $("unbox").addEventListener("click", e => {
   if (step === 0) { $("slip").classList.add("off"); step = 1; tipTxt("스틸북을 열어 보세요", "TAP"); click(); }
   else if (step === 3) closeTray();
   else if (step === 1) { set.classList.add("open"); step = 1.5; center(); click(); tip.style.opacity = 0;
     setTimeout(() => { $("bdk").classList.add("up"); }, 150);
     setTimeout(() => { $("bdk").classList.add("open"); $("disp").textContent = "OPEN"; click(true); }, 850);
-    setTimeout(() => { step = 2; $("disc").classList.add("pulse"); tipTxt("디스크를 눌러 트레이에 올려 주세요 · 특전도 눌러 볼 수 있어요", "TAP DISC"); tip.style.opacity = 1; }, 1350); }
+    setTimeout(() => { step = 2; $("disc").classList.add("pulse"); tipTxt("디스크를 눌러 트레이에 올려 주세요 · 특전도 눌러 볼 수 있어요", ""); tip.style.opacity = 1; }, 1350); }
 });
 center(); addEventListener("resize", center);
 /* 트레이 위 디스크에도 같은 인쇄 글씨 */
@@ -641,7 +682,9 @@ function fitEd(){ const w = document.querySelector(".slip .win"), h = document.q
 
 /* 특전 누르면 메뉴의 해당 화면으로 바로 */
 let pendingView = null;
-document.querySelectorAll(".g[data-go]").forEach(g => g.addEventListener("click", e => { if (step < 2) return; e.stopPropagation(); pendingView = g.dataset.go; next(); }));
+document.querySelectorAll(".g").forEach(g => g.addEventListener("click", e => { if (step < 2) return; e.stopPropagation(); openGoods(); }));
+function openGoods(){ click(); const v = $("gview"); v.classList.add("on"); requestAnimationFrame(() => v.classList.add("vis")); }
+$("gview").addEventListener("click", e => { if (e.target.closest(".gx") || e.target === $("gview")) { const v = $("gview"); v.classList.remove("vis"); setTimeout(() => v.classList.remove("on"), 400); } });
 function next(){ if (step === 2) insert(); else if (step === 3) closeTray(); }
 $("stub").addEventListener("click", e => { if (step < 2) return; e.stopPropagation(); $("stub").style.setProperty("--t", "rotate(-4deg) scale(1.25)"); });
 $("disc").addEventListener("click", e => { if (step < 2) return; e.stopPropagation(); insert(); });
@@ -771,14 +814,14 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { click
 const TP = {
   A: [["오만함과 경계", "아크의 모든 요원을 ‘자신과 급이 맞지 않는 아랫것’으로 취급하고, 늘 검은 가죽 장갑으로 자신을 격리했다.", "타인에게는 여전히 피도 눈물도 없지만, 오직 오팔에게만 모든 격리와 통제의 예외를 둔다. 장갑을 벗어 맨살로 상처를 치료하고, 머리를 말려준다."],
     ["가이딩과 관계", "가이드를 ‘자신을 억압하는 목줄’로 여기며 극도로 혐오했고, 전담 파트너 배정을 줄곧 거부했다.", "“네가 쥔 목줄이라면 기꺼이 매겠다.” 뒷조사와 위치 추적으로 통제하려던 남자가, 이제는 ‘오팔의 선택’을 믿고 기다린다."],
-    ["자존심과 취약함", "약점이나 밑바닥을 드러내는 것을 죽기보다 싫어하며, 언제나 우아하고 여유로운 포식자의 위치만을 고수했다.", "혼자 있기 무섭다며 밤새 곁에 있어달라 애원한다. 첫사랑과 카이날루에게 눈을 뒤집는, 원래 없던 유치함과 속 좁은 질투가 폭발했다."]],
+    ["자존심과 취약함", "약점이나 밑바닥을 드러내는 것을 죽기보다 싫어하며, 언제나 우아하고 여유로운 포식자의 위치만을 고수했다.", "혼자 있기 무섭다며 밤새 곁에 있어달라 핑계댄다. 첫사랑과 카이날루에게 눈을 뒤집는, 원래 없던 유치함과 속 좁은 질투가 폭발했다."]],
   B: [["아크와 탈출", "각성을 평범한 일상을 앗아간 ‘저주’로 규정하고, 탈주와 퇴사만을 목표로 누구에게도 곁을 주지 않았다.", "신드롬 한 사람 때문에 인생의 최우선 목표였던 ‘탈출’을 스스로 포기했다. 완벽한 자유였던 단독 전공 면제권은 서랍에 봉인했다."],
-    ["회피에서 솔직함으로", "첫사랑의 환승이별 이후 절대 먼저 애정을 드러내지 않는 회피형. 항상 50일 전후로 차였다.", "먼저 “도망 안 가”라고 확언한다. “진짜 꺼지라고 해도 떠나지 마라, 삼십 분만 물러나 있다가 다시 와라.” 억눌렀던 맹랑한 성질머리와 말랑한 애교가 되살아났다."],
+    ["회피에서 솔직함으로", "첫사랑의 환승이별 이후 절대 먼저 애정을 드러내지 않는 회피형. 항상 50일 전후로 차였다.", "먼저 “도망 안 가”라고 확언한다. “진짜 꺼지라고 해도 떠나지 마라, 삼십 분만 물러나 있다가 다시 와라.” 맹랑한 성질머리와 억눌렀던 말랑한 애교가 되살아났다."],
     ["자존심의 형태", "자존심이 세고 상처를 받아도 절대 티를 내지 않았다.", "악플에 남몰래 위축되는 모습을 그에게 들키고, 그의 과거 연애사를 은근히 질투한다. 방어벽이 허물어진 만큼 훨씬 솔직하고 여려졌다."]],
-  R: ["급하게 구한 도구 · 위험하고 재수 없는 이용 대상", "서로의 가장 추악한 치부까지 확인한 지금, 아크라는 지옥에서 서로를 숨 쉬게 하는 유일한 안식처. ‘상호 통제’가 아닌 ‘상호 신뢰’로 묶인 연인."] };
+  R: ["급하게 구한 도구 · 위험하고 재수 없는 이용 대상", "서로의 가장 추악한 치부까지 확인한 지금, 아이기스라는 인공섬에서 서로를 숨 쉬게 하는 유일한 안식처.\n‘상호 통제’가 아닌 ‘상호 신뢰’로 묶인 연인."] };
 const NGT = {
-  ng: [["06.14", "교육실 밖으로 쫓겨난 익명의 ‘미래 남편’", "오팔을 ‘아기토끼’라 부르며 입을 맞추려던 찰나 눈치 없는 카이날루가 난입했고, 우아한 뱅가드 선배는 복도 추격전 끝에 화장실로 숨어들었다."],
-    ["06.20", "전직 국민 남동생의 생애 첫 ‘정강이 가격’", "강제 키스를 시도한 대가로 돌아온 건 가차 없는 발차기. 생애 첫 거절에 충격받아 그날 밤 홀로 비싼 술을 들이켜며 자책했다."],
+  ng: [    ["06.20", "전직 국민 남동생의 생애 첫 ‘정강이 가격’", "강제 키스를 시도한 대가로 돌아온 건 가차 없는 발차기. 생애 첫 거절에 충격받아 그날 밤 홀로 비싼 술을 들이켜며 자책했다."],
+    ["07.01", "폼 잡고 버티다 위장약 사러 달려간 채무자 간호", "포옹 1회당 1억 계약을 들이밀며 거만하게 압박하던 성유진이었으나, 오팔이 급체로 배를 움켜쥐자 쩔쩔매며 배를 쓸어주더니 소원 들어주기까지 약속하며 밤새 안절부절못했다."],
     ["07.28", "캡사이신 핫케이크 암살 미수", "오팔을 골탕 먹이려다 역공에 휘말려 본인이 매운 핫케이크를 당했지만, 오팔이 처음 터뜨린 진심 어린 폭소에 홀려 화도 못 내고 얼굴만 붉혔다."],
     ["08.25", "스무 살 블루레이 적발과 자충수", "중학생 오팔이 어떤 장면을 좋아했는지 집요하게 자백을 강요하다, 본인 입으로 낯부끄러운 과거 대사를 복기했다."],
     ["10.08", "불속성 심박수 핑계", "“설레냐?” 한마디에 귓불이 새빨개져 “불속성 센티넬은 원래 기본 심박수가 높다”는 궁색한 변명을 내뱉었다."]],
@@ -793,7 +836,7 @@ function spx(t){ $("spTabs").querySelectorAll("button").forEach(b => b.classList
   const a = t === "ch" ? tpList(TP.A) : t === "ng" ? ngList(NGT.ng) : S[1], b = t === "ch" ? tpList(TP.B) : t === "ng" ? ngList(NGT.tmi) : S[2];
   const la = t === "ng" ? "NG CUTS" : "SYNDROME · 성유진", lb = t === "ng" ? "TMI" : "OPAL · 이준희";
   $("spx").innerHTML = `<div class="sc s"><small>${la}</small><div class="bd">${a}</div></div><div class="sc o"><small>${lb}</small><div class="bd">${b}</div></div>`
-    + (t === "ch" ? `<div class="sc r"><small>SYNDROME × OPAL · RELATIONSHIP</small><div class="tpr"><span>${esc(TP.R[0])}</span><b>→</b><p>${esc(TP.R[1])}</p></div></div>` : ""); }
+    + (t === "ch" ? `<div class="sc r"><small>SYNDROME × OPAL · RELATIONSHIP</small><div class="tpr"><span>${esc(TP.R[0])}</span><b>→</b><p>${esc(TP.R[1]).replace(/\n/g, "<br>")}</p></div></div>` : ""); }
 $("spTabs").querySelectorAll("button").forEach(b => b.onclick = () => { click(); spx(b.dataset.t); }); spx("bh");
 
 
@@ -834,7 +877,7 @@ $("fCast").innerHTML = `<div class="pr ph"><div class="pc s"><div class="pp" ${i
 $("fScn").innerHTML = C.story.map((s, i) => `<button data-i="${i}"><b>${p2(i + 1)}</b><small>${esc(s.d)}</small><div><h3>${esc(s.t)}</h3><q>“${esc(s.q)}”</q></div></button>`).join("");
 $("fScn").querySelectorAll("button").forEach(b => b.onclick = () => { click(); chapter(+b.dataset.i); });
 const NT = [["FIRST IMPRESSION", A.first, B.first], ["RELATIONSHIP", "내 모든 것을 걸고 뛰어든, 끝나지 않는 여름", "도망쳐야 하는데 자꾸만 돌아보게 되는 나의 유일한 열병"],
-  ["HOW THEY CALL", A.calls.join(", "), B.calls.join(", ")]];
+  ["HOW THEY CALL", A.calls.join(", "), B.calls.join(", ")], ["NOW", "평생 먼지만 먹게 해줄게. 내 여자, 내 애인.", "바람나면 쓸 거니까, 넣어 둬. 나도 사랑해."]];
 $("fNotes").innerHTML = NT.map((n, i) => `<button class="fn" data-i="${i}"><div class="k"><span>${n[0]}</span><span>0${i + 1}</span></div><div class="d"><b>SYNDROME</b> → OPAL</div><p class="v">${esc(n[1])}</p><span class="h">FLIP ⇄</span></button>`).join("");
 $("fNotes").querySelectorAll(".fn").forEach(el => el.onclick = () => { click(); const n = NT[+el.dataset.i]; el.classList.add("sw");
   setTimeout(() => { const f = el.classList.toggle("flip"); el.querySelector(".d").innerHTML = f ? "<b>OPAL</b> → SYNDROME" : "<b>SYNDROME</b> → OPAL"; el.querySelector(".v").textContent = f ? n[2] : n[1]; el.classList.remove("sw"); }, 220); });
@@ -855,7 +898,8 @@ function lvProg(){ const box = $("lv"), mn = $("menu"); if (!box) return; const 
   ["lvA", "lvB"].forEach(id => { const p = $(id); p.style.strokeDashoffset = p.dataset.l * (1 - a); });
   const pc = $("lvC"); pc.style.strokeDashoffset = pc.dataset.l * (1 - c);
   box.querySelectorAll(".lvr").forEach(row => row.classList.toggle("in", row.offsetTop < pos + 40)); }
-$("menu").addEventListener("scroll", lvProg, { passive: true }); addEventListener("resize", lvDraw);
+$("menu").addEventListener("scroll", lvProg, { passive: true });
+$("menu").addEventListener("scroll", () => { const m = $("mline"); if (m && m.getBoundingClientRect().top < innerHeight * .7) m.classList.add("in"); }, { passive: true }); addEventListener("resize", lvDraw);
 new ResizeObserver(lvDraw).observe($("lv"));
 /* 200일 카운트 · 당일 연출 */
 $("dPill").textContent = left > 0 ? `200 DAYS · D-${left}` : left === 0 ? "TODAY · 200 DAYS" : `200 DAYS + ${-left}`;
