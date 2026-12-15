@@ -390,7 +390,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bdk{--pw:min(300px,78vw);right:auto;left:50%;top:7vh;transform:translate(-50%,-180%)}
 #bdk.up{transform:translate(-50%,0)}
 #bdk.zoom{transform:translate(-50%,0) scale(3)}
-@media (max-width:760px){#bdk{top:15vh}}
+
 #wash{background:radial-gradient(ellipse at 50% 15%,rgba(150,175,235,.3),rgba(221,161,221,.18) 30%,rgba(221,161,221,0) 60%)}
 @media(max-width:1100px){
   .set{--w:min(44vw,34vh)}
@@ -452,7 +452,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fin .refl .fword span{text-shadow:none}
 @keyframes ripple{0%,100%{transform:scaleY(-1) skewX(0)}25%{transform:scaleY(-1.04) skewX(2.5deg)}50%{transform:scaleY(-.97) skewX(0)}75%{transform:scaleY(-1.03) skewX(-2.5deg)}}
 @media (max-width:760px){.fbar{flex-direction:column;gap:4px;font-size:8.5px;letter-spacing:.16em}
-  .qt{margin-top:12vh;padding:0 1vw}.qt .q1,.qt .q2{font-size:21px}.qt .q2{margin-left:12%}.qt .q3,.qt .q4{font-size:9.4vw}.qt .q4{margin-left:4%}.qt .q5{font-size:16vw;margin-top:.02em}}
+  .qt{padding:0 1vw}.qt .q1,.qt .q2{font-size:21px}.qt .q2{margin-left:12%}.qt .q3,.qt .q4{font-size:9.4vw}.qt .q4{margin-left:4%}.qt .q5{font-size:16vw;margin-top:.02em}}
 /* ===== 200 DAYS ANNIVERSARY EDITION — 펄 디스크 테마 ===== */
 #menu{color:var(--ink2)}
 #home:before{display:none}
@@ -527,6 +527,14 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #rtc{position:absolute;inset:0;width:100%;height:100%}
 .srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:760px){#fin{height:46vh;min-height:300px}}
+@media (max-width:760px){
+  #menu #home{display:flex;flex-direction:column;min-height:100svh;height:auto;padding:4vh 6vw 3.5vh;box-sizing:border-box}
+  #home .bdtop{position:static;left:auto;right:auto}
+  #home .tcw{position:static;margin-top:5vh}
+  #home .bdt{margin-top:3vh}
+  #home .mlist{position:static;margin:auto 0 0;padding:4vh 0 3vh}
+  #home .mfoot{position:static;margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -750,7 +758,7 @@ function center(){ const w = set.offsetWidth / 2.15;
     const r = sl.getBoundingClientRect(), dx = innerWidth / 2 - (r.left + r.right) / 2, dy = innerHeight / 2 - (r.top + r.bottom) / 2;
     set.style.transform = base(dx, dy); set.getBoundingClientRect(); set.style.transition = tr; return; }
   /* 플레이어는 가운데 위, 펼친 스틸북은 그 아래 가운데 */
-  const dpw = Math.min(300, innerWidth * .78), dTop = innerHeight * (innerWidth <= 760 ? .15 : .07), dBot = dTop + dpw * .3 * .67 + dpw * .5 + (innerWidth <= 760 ? 72 : 34), setH = set.offsetHeight;
+  const dpw = Math.min(300, innerWidth * .78), dTop = innerHeight * .07, dBot = dTop + dpw * .3 * .67 + dpw * .5 + (innerWidth <= 760 ? 72 : 34), setH = set.offsetHeight;
   const sc = Math.min(1, (innerHeight - dBot - 54) / setH, innerWidth * .94 / (w * 2.15)), ty = dBot + setH * sc / 2 - innerHeight / 2;
   set.style.transform = `translate(${w * .076 * sc}px,${ty}px) scale(${sc}) rotateX(6deg)`; }
 function tipTxt(t, k){ tip.innerHTML = k ? `${t}<i>${k}</i>` : t; }
