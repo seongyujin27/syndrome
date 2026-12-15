@@ -220,15 +220,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tpr span{font-size:14px;opacity:.75}.tpr b{display:block;font-weight:200;font-size:22px;margin:6px 0}.tpr p{max-width:620px;margin:0 auto;font-size:15.5px;line-height:1.9}
 .dpill{display:inline-block;margin-top:12px;padding:5px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;background:rgba(255,255,255,.1)}
 .dpill:empty{display:none}
-#party{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(120,90,170,.55),rgba(40,30,80,.82));color:#fff;text-align:center;opacity:0;transition:opacity .8s}
-#party.on{display:grid}#party.vis{opacity:1}
 #fw{position:absolute;inset:0;width:100%;height:100%}
-#party .pin{position:relative;padding:0 8vw}
-#party small{font-family:var(--mono);font-size:11px;letter-spacing:.5em}
-#party h2{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(72px,14vw,170px);line-height:1;font-feature-settings:"lnum" 1;text-shadow:0 6px 40px rgba(255,190,230,.45)}
-#party p{margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;opacity:.85}
-#party em{display:block;margin-top:22px;font-family:var(--serif);font-size:clamp(20px,2.4vw,28px)}
-#party button{margin-top:36px;font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:#fff;padding:10px 20px;border:1px solid rgba(255,255,255,.6);border-radius:999px;animation:hb3 1.8s ease-in-out infinite}
 #egg{position:fixed;left:50%;bottom:12vh;z-index:85;transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,1.5,.5,1);padding:18px 26px;border-radius:14px;background:#fff;color:#5a3f72;text-align:center;box-shadow:0 20px 50px -20px rgba(30,20,60,.6);min-width:240px}
 #egg.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #egg small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;opacity:.7;margin-bottom:6px}
@@ -304,7 +296,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mtitle small{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;opacity:.85}
 .mtitle h1{margin-top:12px;font-weight:200;font-size:clamp(32px,4.4vw,62px);line-height:1.1;letter-spacing:.01em;text-shadow:0 4px 30px rgba(40,20,60,.35)}
 .mtitle p{margin-top:12px;font-size:14px;opacity:.9}
-.mtitle .ls{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.5em}
+.mtitle .ls{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.5em;line-height:2}
 .mlist{position:absolute;left:6vw;bottom:13vh;display:flex;flex-direction:column;gap:6px}
 .mlist button{text-shadow:0 1px 10px rgba(40,30,70,.45);display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:clamp(13px,1.3vw,16px);letter-spacing:.24em;padding:6px 0;opacity:.62;transition:opacity .3s,transform .3s}
 .mlist button i{width:0;height:1px;background:#fff;transition:width .3s}
@@ -402,10 +394,11 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
 @media(max-width:760px){
   .cover .b p{display:none}
-  .mtitle{left:6vw;right:6vw;max-width:none;top:26vh}
+  .cover .b .goods{top:42%;bottom:1%}
+  .mtitle{left:6vw;right:6vw;max-width:none;top:24vh}
   .mclock{top:6vh}
   .mclock .mc{font-size:clamp(34px,11vw,56px)}
-  .mlist{bottom:15vh}
+  .mlist{bottom:11vh}
   .chs{grid-template-columns:1fr 1fr}
   .spsw{display:flex!important}.sphint{display:block!important}
   .spx .sc.s,.spx .sc.o{display:none;cursor:pointer}.spx[data-w="s"] .sc.s,.spx[data-w="o"] .sc.o{display:block;animation:fin .45s}
@@ -438,17 +431,18 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pv dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;opacity:.6;padding-top:.35em;white-space:nowrap}
 .pv dd{margin:0;font-size:14px;line-height:1.7}
 .pv dd.q{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.5vw,18px);color:#ffe3ef}
-/* 명대사 */
-.qt{position:relative;max-width:880px;margin:16vh auto 0;text-align:center;padding:0 4vw}
-.qt small{font-family:var(--mono);font-size:10px;letter-spacing:.3em;opacity:.65}
-.qt .mk{display:block;margin-top:18px;font-family:var(--serif);font-size:clamp(70px,8vw,110px);line-height:.5;height:.42em;opacity:.35}
-.qt blockquote{margin:12px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.7vw,34px);line-height:1.75;word-break:keep-all;letter-spacing:-.005em}
-.qt .en{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.4vw,17px);opacity:.72}
-.qt .by{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;opacity:.75}
-.qt .by:before{content:"";width:28px;height:1px;background:currentColor}
-.qt>*{opacity:0;transform:translateY(16px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.qt.in>*{opacity:1;transform:none}.qt.in .mk{opacity:.35}.qt.in .en{opacity:.72}.qt.in small,.qt.in .by{opacity:.7}
-.qt>:nth-child(2){transition-delay:.15s}.qt>:nth-child(3){transition-delay:.3s}.qt>:nth-child(4){transition-delay:.9s}.qt>:nth-child(5){transition-delay:1.2s}
+/* 명대사 — 영어 타이포 */
+.qt{position:relative;max-width:1100px;margin:18vh auto 0;padding:0 2vw;color:#fff;line-height:1}
+.qt p{margin:0;font-family:var(--serif);font-weight:500;white-space:nowrap;letter-spacing:-.01em}
+.qt .q1{font-style:italic;font-size:clamp(26px,3.6vw,48px);opacity:.85}
+.qt .q2{font-style:italic;font-size:clamp(26px,3.6vw,48px);margin:.25em 0 0 18%;opacity:.85}
+.qt .q3{font-size:clamp(46px,8.4vw,118px);margin-top:.5em;letter-spacing:-.025em}
+.qt .q4{font-size:clamp(46px,8.4vw,118px);margin:.04em 0 0 9%;letter-spacing:-.025em}
+.qt .q5{font-family:"Monsieur La Doulaise",var(--serif);font-weight:400;font-size:clamp(72px,12vw,170px);text-align:right;margin-top:-.06em;padding-right:2%;line-height:1.1;opacity:.95}
+.qt .by{display:block;text-align:right;margin-top:26px;padding-right:3%;font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;opacity:.8}
+.qt>*{opacity:0;transform:translateY(18px);transition:opacity 1.5s cubic-bezier(.2,.7,.2,1),transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.qt.in .q1,.qt.in .q2{opacity:.85;transform:none}.qt.in .q3,.qt.in .q4{opacity:1;transform:none}.qt.in .q5{opacity:.95;transform:none}.qt.in .by{opacity:.8;transform:none}
+.qt>:nth-child(2){transition-delay:.2s}.qt>:nth-child(3){transition-delay:.5s}.qt>:nth-child(4){transition-delay:.7s}.qt>:nth-child(5){transition-delay:1.1s}.qt>:nth-child(6){transition-delay:1.5s}
 /* 엔딩 — 화면 폭을 꽉 채우고 바닥에서 끝나는 이름 */
 .fin{position:relative;width:100vw;margin:18vh 0 0 calc(50% - 50vw);padding:0 3vw 7vh;overflow:hidden}
 .fbar{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,0.35);font-family:var(--mono);font-size:10px;letter-spacing:.24em;opacity:.8}
@@ -458,7 +452,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fword .a{font-size:.5em;opacity:.7}
 .fword.in .m>span{transform:none}.fword.in .m:nth-child(2)>span{transition-delay:.12s}.fword.in .m:nth-child(3)>span{transition-delay:.24s}
 @media (max-width:760px){.fbar{flex-direction:column;gap:4px;font-size:8.5px;letter-spacing:.16em}
-  .pov{grid-template-columns:1fr}.pv+.pv{border-left:0;border-top:1px solid rgba(255,255,255,0.28)}.qt{margin-top:12vh;padding:0 2vw}.qt blockquote{font-size:18px;letter-spacing:-.02em}}
+  .pov{grid-template-columns:1fr}.pv+.pv{border-left:0;border-top:1px solid rgba(255,255,255,0.28)}.qt{margin-top:12vh;padding:0 1vw}.qt .q1,.qt .q2{font-size:21px}.qt .q2{margin-left:12%}.qt .q3,.qt .q4{font-size:9.4vw}.qt .q4{margin-left:4%}.qt .q5{font-size:16vw;margin-top:.02em}}
 </style>
 </head>
 <body>
@@ -490,7 +484,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
 </div>
 <div id="wash"></div>
-<div id="party"><canvas id="fw"></canvas><div class="pin"><small>TODAY</small><h2>200 Days</h2><p>2026.05.31 — 2026.12.16</p><em>Forever lost in a midsummer fever</em><button id="partyGo">TAP TO CONTINUE</button></div></div>
+
 <div id="egg"></div>
 <div id="gview"><div class="gin"><button class="gx">✕ CLOSE</button><small>LIMITED BONUS · 비가 바다를 지나는 동안</small><h3>Special Goods</h3>
   <div class="gg"><figure class="gb"><img src="ls_beach.jpg" alt=""><figcaption>BOOKLET · Last Sequence</figcaption></figure>
@@ -504,8 +498,8 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div id="menu">
   <canvas id="bg"></canvas><canvas id="rainc"></canvas>
   <div id="home">
-    <div class="mtitle"><small>LAST SEQUENCE</small><h1>비가 바다를<br>지나는 동안</h1><div class="rm2">REMASTERED</div><div class="ls">ORIGINAL 2019 · 200 DAYS EDITION</div></div>
-    <div class="mclock"><small>TIME TOGETHER</small><div class="mc"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><p id="mSub"></p><span class="dpill" id="dPill"></span></div>
+    <div class="mtitle"><small>LAST SEQUENCE</small><h1>비가 바다를<br>지나는 동안</h1><div class="rm2">REMASTERED</div><div class="ls">ORIGINAL 2019<br>200 DAYS EDITION</div></div>
+    <div class="mclock"><small>TIME TOGETHER</small><div class="mc"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><p id="mSub"></p></div>
     <nav class="mlist" id="mlist">
       <button data-v="play"><i></i>PLAY MOVIE</button>
       <button data-v="cast"><i></i>CAST</button>
@@ -513,7 +507,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
       <button data-v="special"><i></i>SPECIAL FEATURES</button>
       <button data-v="audio"><i></i>SOUNDTRACK</button>
     </nav>
-    <div class="mfoot"><span></span><span class="scr">SCROLL ↓</span><button id="eject">⏏ EJECT</button></div>
+    <div class="mfoot"><span class="scr">SCROLL ↓</span><button id="eject">⏏ EJECT</button></div>
   </div>
   <div id="flow">
     <section class="fsec" id="lives"><div class="fh"><small>CAST · TWO LIVES</small><h2 class="ftt">Two Sequences</h2></div>
@@ -542,9 +536,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
     <section class="fsec"><div class="fh"><small>OUR SYMBOL</small><h2 class="ftt">Lexicon</h2></div>
       <div class="fsym"><div class="en">Midsummer Fever</div><p>한여름의 열병 — 어느 여름, 우리는 서로에게 옮았다.<br>영원히 낫지 않을 열병처럼.</p></div>
       <div class="flex" id="fLex"></div></section>
-    <section class="qt" id="qt"><small>SCENE 05 · 만 년하고 하루 더</small><span class="mk">“</span>
-      <blockquote>만약 네 사랑의 유통기한이 만 년이라면,<br>나는 만 년하고 하루 더 사랑해서<br>네 사랑을 낡고 초라하게 만들어 버릴 거야.</blockquote>
-      <p class="en">If your love expires in ten thousand years, I will love you ten thousand years and a day.</p><span class="by">성유진</span></section>
+    <section class="qt" id="qt"><p class="q1">If your love expires</p><p class="q2">in ten thousand years,</p><p class="q3">I will love you</p><p class="q4">ten thousand years</p><p class="q5">and a day.</p><span class="by">SEONG YUJIN</span></section>
         <section class="fsec fend"><small>TIME TOGETHER</small><div class="fclk"><b data-c="h"></b><i>h</i><b data-c="m"></b><i>m</i><b data-c="s"></b><i>s</i></div><div class="fsince">2026.05.31 ~</div><p id="fEpi"></p><a id="fCheer" target="_blank" rel="noopener"></a><button id="fTop">▲ MENU</button><footer class="fin" id="fin"><div class="fbar"><span>LAST SEQUENCE · 200 DAYS EDITION</span><span>2026.05.31 — AND EVERY SUMMER AFTER</span></div><h2 class="fword" id="fword"><span class="m"><span>Syndrome</span></span> <span class="m a"><span>&amp;</span></span> <span class="m"><span>Opal</span></span></h2></footer></section>
   </div>
 
@@ -676,7 +668,7 @@ function center(){ const w = set.offsetWidth / 2.15;
     const r = sl.getBoundingClientRect(), dx = innerWidth / 2 - (r.left + r.right) / 2, dy = innerHeight / 2 - (r.top + r.bottom) / 2;
     set.style.transform = base(dx, dy); set.getBoundingClientRect(); set.style.transition = tr; return; }
   /* 플레이어는 가운데 위, 펼친 스틸북은 그 아래 가운데 */
-  const dpw = Math.min(300, innerWidth * .78), dTop = innerHeight * .07, dBot = dTop + dpw * .3 * .67 + dpw * .5 + 34, setH = set.offsetHeight;
+  const dpw = Math.min(300, innerWidth * .78), dTop = innerHeight * .07, dBot = dTop + dpw * .3 * .67 + dpw * .5 + (innerWidth <= 760 ? 72 : 34), setH = set.offsetHeight;
   const sc = Math.min(1, (innerHeight - dBot - 54) / setH, innerWidth * .94 / (w * 2.15)), ty = dBot + setH * sc / 2 - innerHeight / 2;
   set.style.transform = `translate(${w * .076 * sc}px,${ty}px) scale(${sc}) rotateX(6deg)`; }
 function tipTxt(t, k){ tip.innerHTML = k ? `${t}<i>${k}</i>` : t; }
@@ -750,7 +742,6 @@ function closeTray(){
   setTimeout(() => { $("unbox").classList.add("gone"); document.querySelector(".capt").style.opacity = 0; }, 3300);
   setTimeout(() => { k.classList.add("zoom"); }, 3500);
   setTimeout(() => { $("menu").classList.add("on", "scroll"); startBg(); if (pendingView) { go(pendingView); pendingView = null; } }, 3900);
-  setTimeout(party, 4700);
   setTimeout(() => { $("wash").classList.remove("on"); ["unbox", "bdk", "wash", "tip"].forEach(id => { const n = $(id); if (n) n.style.display = "none"; }); }, 5200);
   setTimeout(() => { ["unbox", "bdk", "tip"].forEach(id => { const n = $(id); if (n) n.style.pointerEvents = "none"; }); }, 3900);
 }
@@ -781,14 +772,15 @@ function startBg(){ if (running) return; running = true; requestAnimationFrame(b
 /* 하늘: 스크롤(이야기)이 흐를수록 비 내리는 노을 → 맑게 갠 여름 저녁 */
 const SKY0 = ["#4d4894", "#8c76bb", "#e6b0c6", "#fbd8d0", "#8aa0d2", "#3e4f8e"], SKY1 = ["#3f73d8", "#93b4f2", "#ffcfc4", "#fff2e6", "#7fb1ec", "#2c5fb6"];
 const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mixc = (a, b, t) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`; };
+const SKY0D = ["#3d3886", "#6a58a6", "#b78ab4", "#d5a5bd", "#6b80bb", "#30417c"], SKY1D = ["#2d5cc2", "#5a80d2", "#c491b6", "#dcaabd", "#5b8fd2", "#224d9b"];
 let SKYK = 0, SKYF = 0;
 function skyState(){ const m = $("menu"), vh = innerHeight; if (!m.classList.contains("scroll")) { SKYK = 0; SKYF = 0; return; }
   const sc = m.scrollTop, max = Math.max(1, m.scrollHeight - vh); SKYF = Math.min(1, sc / vh); SKYK = Math.max(0, Math.min(1, (sc - vh) / (max * .62))); }
 function bg(t){ skyState(); const k = SKYK * SKYK * (3 - 2 * SKYK), h0 = .6 + .16 * SKYF;
   const g = ctx.createLinearGradient(0, 0, 0, H), st = [0, h0 * .6, h0 - .05, h0, h0 + .01, 1];
-  st.forEach((p, i) => { let c = mixc(SKY0[i], SKY1[i], k); if (i === 2 || i === 3) { const C = c.match(/\d+/g).map(Number), T = hx(i === 3 ? "#e7aec4" : "#d89cc0"), a = .6 * SKYF; c = `rgb(${C.map((v, j) => Math.round(v + (T[j] - v) * a)).join(",")})`; } g.addColorStop(p, c); });
+  st.forEach((p, i) => { const L = (x, y, t) => x.map((v, j) => v + (y[j] - v) * t), A = L(hx(SKY0[i]), hx(SKY1[i]), k), B = L(hx(SKY0D[i]), hx(SKY1D[i]), k); g.addColorStop(p, `rgb(${L(A, B, SKYF).map(Math.round).join(",")})`); });
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const sy = H * h0, sun = ctx.createRadialGradient(W * .62, sy, 0, W * .62, sy, H * (.45 + .15 * k)); sun.addColorStop(0, `rgba(255,246,236,${.95 - .7 * SKYF})`); sun.addColorStop(.2, `rgba(255,218,206,${.5 - .15 * SKYF + .1 * k})`); sun.addColorStop(1, "rgba(255,200,210,0)");
+  const sy = H * h0, sun = ctx.createRadialGradient(W * .62, sy, 0, W * .62, sy, H * (.45 + .15 * k)); sun.addColorStop(0, `rgba(255,240,232,${.95 - .75 * SKYF})`); sun.addColorStop(.2, `rgba(255,218,206,${.5 - .15 * SKYF + .1 * k})`); sun.addColorStop(1, "rgba(255,200,210,0)");
   ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = "rgba(255,240,240,.35)"; ctx.lineWidth = 1;
   for (let k = 0; k < 26; k++) { const y = sy + 4 + k * k * .55 + Math.sin(t / 900 + k) * 1.5, w = 30 + k * 14; ctx.globalAlpha = .5 - k * .016; ctx.beginPath(); ctx.moveTo(W * .62 - w + Math.sin(t / 700 + k) * 8, y); ctx.lineTo(W * .62 + w + Math.sin(t / 700 + k) * 8, y); ctx.stroke(); }
@@ -969,18 +961,7 @@ $("menu").addEventListener("scroll", lvProg, { passive: true });
  addEventListener("resize", lvDraw);
 new ResizeObserver(lvDraw).observe($("lv"));
 /* 200일 카운트 · 당일 연출 */
-$("dPill").textContent = left > 0 ? `200 DAYS · D-${left}` : left === 0 ? "TODAY · 200 DAYS" : `200 DAYS + ${-left}`;
-let fwRun = false;
-function fireworks(){ const cv = $("fw"), x = cv.getContext("2d"); let P = [], last = 0, t0 = performance.now(); const COL = ["#ffc2d8", "#dda1dd", "#bcd6ff", "#fff3d6", "#ffffff"];
-  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }; fit();
-  const burst = () => { const cx = cv.width * (.15 + Math.random() * .7), cy = cv.height * (.15 + Math.random() * .4), c = COL[Math.random() * COL.length | 0], n = 60;
-    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (1.6 + Math.random() * 2.2) * devicePixelRatio; P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c }); } };
-  fwRun = true; (function f(now){ if (!fwRun) { x.clearRect(0, 0, cv.width, cv.height); return; }
-    if (now - last > 650) { burst(); last = now; } x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = "lighter";
-    P = P.filter(p => p.l > 0); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .035 * devicePixelRatio; p.vx *= .985; p.vy *= .985; p.l -= .012; x.globalAlpha = Math.max(p.l, 0); x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); x.fill(); });
-    x.globalAlpha = 1; requestAnimationFrame(f); })(t0); }
-function party(){ if (left !== 0) return; const p = $("party"); p.classList.add("on"); requestAnimationFrame(() => p.classList.add("vis")); fireworks();
-  const close = () => { p.classList.remove("vis"); setTimeout(() => { p.classList.remove("on"); fwRun = false; }, 800); }; $("partyGo").onclick = close; p.onclick = close; }
+
 /* 이스터에그: 제목을 세 번 누르면 둘만의 규칙 카드 */
 const RULES = [["RULE 01", "거짓말하면 키스"], ["RULE 02", "포옹 1회당 1억"], ["RULE 03", "꺼지라고 해도, 삼십 분만 물러나 있다가 돌아오기"], ["RULE 04", "‘멍구리’ 1회당 천만 원"], ["RULE 05", "거짓말 값은 키스로 선불 가능"]];
 let tapN = 0, tapT = 0, ri = 0, eggT;
